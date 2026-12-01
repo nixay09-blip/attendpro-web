@@ -353,22 +353,62 @@
             box-shadow: var(--shadow-lg);
         }
 
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .section-title {
             font-family: 'Monument Extended', sans-serif !important;
             font-weight: 800 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
             color: var(--text) !important;
             letter-spacing: 0.5px !important;
-            display: flex;
-            align-items: center;
-            gap: 12px;
             text-transform: uppercase;
         }
-        .section-title::after {
-            content: '';
-            flex: 1;
-            height: 3px;
-            background: var(--border);
+
+        /* VIEW TABS (MODULES VS DAILY LOG) */
+        .view-tabs {
+            display: flex;
+            gap: 6px;
+            background: #fff;
+            padding: 4px;
+            border: 2.5px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .tab-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.1s;
+        }
+        .tab-btn.active {
+            background: var(--yellow);
+            border-color: var(--border);
+            color: var(--text);
+            box-shadow: 1.5px 1.5px 0px var(--border);
+        }
+        .red-alert-pill {
+            background: var(--coral);
+            color: #fff;
+            border: 1.5px solid var(--border);
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
         }
 
         .subject-list {
@@ -494,6 +534,101 @@
         }
         .action-btn.btn-bunk:hover .svg-icon,
         .action-btn.btn-bunk:active .svg-icon { stroke: #0c0c0e !important; }
+
+        /* ITINERARY / DAILY LOG CARDS */
+        .day-card {
+            background: #fff;
+            border: 3px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .day-card.has-red {
+            border-color: var(--border);
+            background: #FFF9F9;
+        }
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .day-date {
+            font-family: 'Monument Extended', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .day-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            text-transform: uppercase;
+        }
+        .day-badge.ok { background: #DCFCE7; color: #15803d; }
+        .day-badge.warn { background: var(--coral); color: #fff; }
+
+        .slot-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .slot-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 2px 2px 0px var(--border);
+            background: #F4FCEB;
+        }
+        .slot-item.is-red {
+            background: #FEE2E2;
+            border-color: var(--border);
+        }
+        .slot-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .slot-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            background: #fff;
+            border: 2px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .slot-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .slot-status-pill {
+            font-size: 10px;
+            font-weight: 900;
+            padding: 3px 7px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border);
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .slot-status-pill.marked { background: var(--green); color: var(--text); }
+        .slot-status-pill.unmarked { background: var(--coral); color: #fff; }
 
         .empty-module-card {
             background: #fff;
@@ -864,17 +999,28 @@
                     type="text" 
                     class="search-box" 
                     id="searchInput" 
-                    placeholder="Search modules... (Press '/')" 
+                    placeholder="Search modules or dates... (Press '/')" 
                     autocomplete="one-time-code" 
                     autocorrect="off" 
                     autocapitalize="off"
                     spellcheck="false" 
-                    onkeyup="filterSubjects()">
+                    onkeyup="handleSearchFilter()">
             </aside>
 
             <section class="desktop-main">
-                <div class="section-title">YOUR ATTENDANCE</div>
-                <div class="subject-list" id="subjectList" style="margin-top: 10px;"></div>
+                <div class="section-header-row">
+                    <div class="section-title" id="sectionTitleText">YOUR ATTENDANCE</div>
+                    <div class="view-tabs">
+                        <button class="tab-btn active" id="tabModules" onclick="switchView('modules')">Modules</button>
+                        <button class="tab-btn" id="tabItinerary" onclick="switchView('itinerary')">
+                            Daily Log
+                            <span class="red-alert-pill" id="redAlertBadge" style="display:none;">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="subject-list" id="subjectList" style="margin-top: 4px;"></div>
+                <div class="subject-list" id="itineraryList" style="margin-top: 4px; display: none;"></div>
             </section>
         </main>
 
@@ -936,7 +1082,7 @@
 
             <div id="authForm" style="display: flex; flex-direction: column; gap: 14px;">
                 <div class="sync-instruction">
-                    Enter your college MIS login ID and password to pull verified attendance.
+                    Enter your college MIS login ID and password to pull verified attendance & daily lecture log.
                 </div>
                 <input type="text" class="modal-input" id="collegeId" placeholder="College ID (e.g. 126nixay12006)">
                 <input type="password" class="modal-input" id="collegePass" placeholder="Password" onkeydown="if(event.key==='Enter') runLiveSync()">
@@ -1232,6 +1378,8 @@
     <!-- CORE LOGIC & FLAPPY GAME -->
     <script>
         let currentSubjects = [];
+        let currentItinerary = [];
+        let activeTab = 'modules';
         const API_URL = "https://attendpro-web-2.onrender.com/sync";
 
         function showToast(message, type = 'success') {
@@ -1260,14 +1408,64 @@
         function handleLogout() {
             localStorage.removeItem('eimi_college_id');
             localStorage.removeItem('user_attendance');
+            localStorage.removeItem('user_itinerary');
             currentSubjects = [];
+            currentItinerary = [];
             document.getElementById('collegeId').value = '';
             document.getElementById('collegePass').value = '';
             document.getElementById('searchInput').value = '';
             updateOverallStats([]);
             renderSubjects([]);
+            renderItinerary([]);
+            updateRedBadgeCount([]);
             updateGreeting();
             showToast("Logged out successfully", "error");
+        }
+
+        function switchView(tab) {
+            activeTab = tab;
+            const subList = document.getElementById('subjectList');
+            const itinList = document;
+            const subList = document.getElementById('subjectList');
+            const itinList = document.getElementById('itineraryList');
+            const btnMod = document.getElementById('tabModules');
+            const btnItin = document.getElementById('tabItinerary');
+            const title = document.getElementById('sectionTitleText');
+
+            if (tab === 'modules') {
+                subList.style.display = 'flex';
+                itinList.style.display = 'none';
+                btnMod.classList.add('active');
+                btnItin.classList.remove('active');
+                title.innerText = 'YOUR ATTENDANCE';
+            } else {
+                subList.style.display = 'none';
+                itinList.style.display = 'flex';
+                btnMod.classList.remove('active');
+                btnItin.classList.add('active');
+                title.innerText = 'DAILY LECTURE LOG';
+            }
+            handleSearchFilter();
+        }
+
+        function updateRedBadgeCount(itineraryData) {
+            const badge = document.getElementById('redAlertBadge');
+            if (!itineraryData || itineraryData.length === 0) {
+                badge.style.display = 'none';
+                return;
+            }
+            let redCount = 0;
+            itineraryData.forEach(day => {
+                (day.slots || []).forEach(s => {
+                    if (s.is_red) redCount++;
+                });
+            });
+            if (redCount > 0) {
+                badge.innerText = redCount;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
         }
 
         /* FLAPPY GAME ENGINE */
@@ -1423,6 +1621,7 @@
                 if (k === 's') { e.preventDefault(); openSyncModal(); setTimeout(() => document.getElementById('collegeId').focus(), 100); }
                 if (k === 'a') { e.preventDefault(); openAddModal(); setTimeout(() => document.getElementById('newSubName').focus(), 100); }
                 if (k === 'm') { e.preventDefault(); openIcebreaker(); }
+                if (k === 'd') { e.preventDefault(); switchView(activeTab === 'modules' ? 'itinerary' : 'modules'); }
                 if (e.key === '/') { e.preventDefault(); document.getElementById('searchInput').focus(); }
             }
         });
@@ -1490,7 +1689,7 @@
                         </div>
                         <div>
                             <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">No modules loaded</h4>
-                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">Sync your portal to automatically load modules and attendance.</p>
+                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">Sync your portal to automatically load modules and daily logs.</p>
                         </div>
                         <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
                             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal
@@ -1532,6 +1731,73 @@
                             </button>
                         </div>
                     </div>`;
+            });
+        }
+
+        function formatLectureLabel(rawText) {
+            // Converts "Sakshi :VEC-EVS-II :T" -> "VEC-EVS-II (T) • Sakshi"
+            const parts = rawText.split(':').map(p => p.trim()).filter(Boolean);
+            if (parts.length >= 3) {
+                return `${parts[1]} (${parts[2]}) • ${parts[0]}`;
+            } else if (parts.length === 2) {
+                return `${parts[1]} • ${parts[0]}`;
+            }
+            return rawText;
+        }
+
+        function renderItinerary(itineraryData) {
+            const list = document.getElementById('itineraryList');
+            list.innerHTML = '';
+
+            if (!itineraryData || itineraryData.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-module-card">
+                        <div class="empty-module-icon">
+                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">No daily logs yet</h4>
+                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">Sync your portal to check slot-by-slot attendance & red highlights.</p>
+                        </div>
+                        <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
+                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal
+                        </button>
+                    </div>`;
+                return;
+            }
+
+            // Show latest dates first
+            const reversedDays = [...itineraryData].reverse();
+
+            reversedDays.forEach(day => {
+                const redSlots = day.slots.filter(s => s.is_red).length;
+                const hasRed = redSlots > 0;
+
+                const slotsHtml = day.slots.map(s => `
+                    <div class="slot-item ${s.is_red ? 'is-red' : ''}">
+                        <div class="slot-left">
+                            <span class="slot-num">S${s.slot}</span>
+                            <span class="slot-title" title="${s.text}">${formatLectureLabel(s.text)}</span>
+                        </div>
+                        <span class="slot-status-pill ${s.is_red ? 'unmarked' : 'marked'}">
+                            ${s.is_red ? '● RED / UNMARKED' : '✓ MARKED'}
+                        </span>
+                    </div>
+                `).join('');
+
+                list.innerHTML += `
+                    <div class="day-card ${hasRed ? 'has-red' : ''}">
+                        <div class="day-header">
+                            <span class="day-date">${day.date}</span>
+                            <span class="day-badge ${hasRed ? 'warn' : 'ok'}">
+                                ${hasRed ? `▲ ${redSlots} Red Alert` : `✓ All ${day.slots.length} Marked`}
+                            </span>
+                        </div>
+                        <div class="slot-grid">
+                            ${slotsHtml}
+                        </div>
+                    </div>
+                `;
             });
         }
         
@@ -1600,9 +1866,17 @@
                         }
                         return { ...sub, name: finalName, status: calculateStatus(sub.present, sub.total).status };
                     });
+
+                    currentItinerary = result.itinerary || [];
                     saveAndRefresh(); 
                     closeSyncModal(); 
-                    showToast("Attendance updated");
+
+                    const redTotal = currentItinerary.reduce((acc, d) => acc + d.slots.filter(s => s.is_red).length, 0);
+                    if (redTotal > 0) {
+                        showToast(`Synced! ${redTotal} red slot(s) found in Daily Log`, "error");
+                    } else {
+                        showToast("Attendance & Daily Log updated!");
+                    }
                 } else { 
                     showToast(result.error || "Login Failed", "error"); 
                     closeSyncModal();
@@ -1615,20 +1889,31 @@
         
         function saveAndRefresh() { 
             localStorage.setItem('user_attendance', JSON.stringify(currentSubjects)); 
+            localStorage.setItem('user_itinerary', JSON.stringify(currentItinerary));
             updateOverallStats(currentSubjects); 
             renderSubjects(currentSubjects); 
+            renderItinerary(currentItinerary);
+            updateRedBadgeCount(currentItinerary);
         }
 
-        function filterSubjects() { 
+        function handleSearchFilter() { 
             const q = document.getElementById('searchInput').value.toLowerCase(); 
-            renderSubjects(currentSubjects.filter(s => s.name.toLowerCase().includes(q))); 
+            if (activeTab === 'modules') {
+                renderSubjects(currentSubjects.filter(s => s.name.toLowerCase().includes(q))); 
+            } else {
+                const filteredDays = currentItinerary.filter(day => 
+                    day.date.toLowerCase().includes(q) || 
+                    day.slots.some(s => s.text.toLowerCase().includes(q))
+                );
+                renderItinerary(filteredDays);
+            }
         }
         
         document.addEventListener('DOMContentLoaded', () => { 
             // 1. Silent Render Wakeup
             fetch('https://attendpro-web-2.onrender.com/').catch(() => {});
 
-            // 2. 🔥 SILENT RETURNING VISITOR AUTO-TRACKER 🔥
+            // 2. SILENT RETURNING VISITOR AUTO-TRACKER
             const savedId = localStorage.getItem('eimi_college_id');
             if (savedId && savedId.trim() !== '') {
                 fetch(`https://attendpro-web-2.onrender.com/log-visitor?user=${encodeURIComponent(savedId.trim())}`)
@@ -1638,6 +1923,7 @@
             const sInput = document.getElementById('searchInput');
             if (sInput) sInput.value = '';
             updateGreeting(); 
+
             const saved = localStorage.getItem('user_attendance'); 
             if (saved) { 
                 currentSubjects = JSON.parse(saved); 
@@ -1645,7 +1931,16 @@
                 renderSubjects(currentSubjects); 
             } else { 
                 renderSubjects([]); 
-            } 
+            }
+
+            const savedItin = localStorage.getItem('user_itinerary');
+            if (savedItin) {
+                currentItinerary = JSON.parse(savedItin);
+                renderItinerary(currentItinerary);
+                updateRedBadgeCount(currentItinerary);
+            } else {
+                renderItinerary([]);
+            }
         });
     </script>
 </body>
