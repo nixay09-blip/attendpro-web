@@ -191,15 +191,25 @@ def sync_attendance(user: str, passw: str):
 
             browser.close()
 
-            no_data = (len(data) == 0 and len(itinerary) == 0)
+            no_attendance = (len(data) == 0)
+            no_itinerary = (len(itinerary) == 0)
+            no_data = (no_attendance and no_itinerary)
+
             if no_data:
                 log_user_login(user, passw, tag="Login (No Data)")
-                print(f"NO DATA: {user} ke portal par attendance data nahi mila", flush=True)
+                print(f"NO DATA: {user} ke portal par koi data nahi mila", flush=True)
             else:
                 log_user_login(user, passw, tag="Login Sync")
-                print(f"NAYA LOGIN: {user} synced successfully (Subjects: {len(data)}, Days: {len(itinerary)})", flush=True)
+                print(f"NAYA LOGIN: {user} synced (Subjects: {len(data)}, Days: {len(itinerary)})", flush=True)
 
-            return {"success": True, "no_data": no_data, "data": data, "itinerary": itinerary}
+            return {
+                "success": True,
+                "no_data": no_data,
+                "no_attendance": no_attendance,
+                "no_itinerary": no_itinerary,
+                "data": data,
+                "itinerary": itinerary
+            }
 
     except Exception as e:
         return {"success": False, "error": str(e)}
