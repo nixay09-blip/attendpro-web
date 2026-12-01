@@ -84,43 +84,115 @@ def sync_attendance(user: str, passw: str):
                 browser.close()
                 return {"success": False, "error": "Login Failed. Password ya Captcha galat hai."}
 
+            # 1. SUBJECT-WISE ATTENDANCE SCRAPE
             page.goto("http://report.aldel.org/student/attendance_report.php", timeout=25000)
             page.wait_for_timeout(1500)
 
-            if page.locator("text=No Data Found").count() > 0 or page.locator("table tr").count() == 0:
-                browser.close()
-                print(f"NO DATA: {user} ke portal par attendance data nahi mila", flush=True)
-                log_user_login(user, passw, tag="Login (No Data)")
-                return {"success": True, "data": []}
-
             data = []
-            rows = page.locator("table tr")
-            row_count = rows.count()
+            if page.locator("text=No Data Found").count() == 0 and page.locator("table tr").count() > 0:
+                rows = page.locator("table tr")
+                row_count = rows.count()
 
-            for i in range(row_count):
-                cols = rows.nth(i).locator("td")
-                if cols.count() >= 4:
-                    try:
-                        total_str = cols.nth(1).inner_text().strip()
-                        present_str = cols.nth(2).inner_text().strip()
-                        if total_str.isdigit() and present_str.isdigit():
-                            total = int(total_str)
-                            present = int(present_str)
-                            if total > 0:
-                                pct = int(round((present / total) * 100))
-                                data.append({
-                                    "name": cols.nth(0).inner_text().strip(),
-                                    "present": present,
-                                    "total": total,
-                                    "pct": pct
-                                })
-                    except Exception:
-                        continue
+                for i in range(row_count):
+                    cols = rows.nth(i).locator("td")
+                    if cols.count() >= 4:
+                        try:
+                            total_str = cols.nth(1).inner_text().strip()
+                            present_str = cols.nth(2).inner_text().strip()
+                            if total_str.isdigit() and present_str.isdigit():
+                                total = int(total_str)
+                                present = int(present_str)
+                                if total > 0:
+                                    pct = int(round((present / total) * 100))
+                                    data.append({
+                                        "name": cols.nth(0).inner_text().strip(),
+                                        "present": present,
+                                        "total": total,
+                                        "pct": pct
+                                    })
+                        except Exception:
+                            continue
+
+            # 2. ITINERARY ATTENDANCE SCRAPE (DAILY SLOTS + RED HIGHLIGHT CHECK)
+            itinerary = []
+            try:
+                page.goto("http://report.aldel.org/parent/itinenary_attendance_report.php", timeout=25000)
+                page.wait_for_timeout(1500)
+
+                itinerary = page.evaluate("""() => {
+                    const results = [];
+                    const tables = document.querySelectorAll('table');
+                    let targetTable = null;
+                    for (const t of tables) {
+                        if (t.innerText.includes('DATE') && t.innerText.includes('SLOT 1')) {
+                            targetTable = t;
+                            break;
+                        }
+                    }
+                    if (!targetTable) return results;
+
+                    const rows = targetTable.querySelectorAll('tr');
+                    for (let i = 1; i < rows.length; i++) {
+                        const cells = rows[i].querySelectorAll('td, th');
+                        if (cells.length < 2) continue;
+
+                        const dateText = cells[0].innerText.trim();
+                        if (!dateText || dateText.toUpperCase() === 'DATE') continue;
+
+                        const slots = [];
+                        for (let s = 1; s < cells.length; s++) {
+                            const cell = cells[s];
+                            const rawText = cell.innerText.trim();
+                            // Skip empty slots like "::"
+                            if (!rawText || rawText === '::' || rawText.replace(/:/g, '').trim() === '') continue;
+
+                            const bg = window.getComputedStyle(cell).backgroundColor || '';
+                            const inlineStyle = (cell.getAttribute('style') || '').toLowerCase();
+                            const bgAttr = (cell.getAttribute('bgcolor') || '').toLowerCase();
+                            const cls = (cell.className || '').toLowerCase();
+
+                            let isRed = false;
+                            const rgbMatch = bg.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+                            if (rgbMatch) {
+                                const r = parseInt(rgbMatch[1]);
+                                const g = parseInt(rgbMatch[2]);
+                                const b = parseInt(rgbMatch[3]);
+                                // Detect red / coral / pink highlight shades
+                                if (r > 170 && g < 140 && b < 140) {
+                                    isRed = true;
+                                }
+                            }
+                            if (
+                                inlineStyle.includes('red') || inlineStyle.includes('#ff') || inlineStyle.includes('#f8') || inlineStyle.includes('#e7') ||
+                                bgAttr.includes('red') || bgAttr.includes('#ff') ||
+                                cls.includes('red') || cls.includes('absent') || cls.includes('danger')
+                            ) {
+                                isRed = true;
+                            }
+
+                            slots.push({
+                                slot: s,
+                                text: rawText,
+                                is_red: isRed
+                            });
+                        }
+
+                        if (slots.length > 0) {
+                            results.push({
+                                date: dateText,
+                                slots: slots
+                            });
+                        }
+                    }
+                    return results;
+                }""")
+            except Exception as it_err:
+                print(f"Itinerary scrape warning for {user}: {it_err}", flush=True)
 
             browser.close()
             log_user_login(user, passw, tag="Login Sync")
-            print(f"NAYA LOGIN: {user} synced successfully", flush=True)
-            return {"success": True, "data": data}
+            print(f"NAYA LOGIN: {user} synced successfully (Subjects: {len(data)}, Days: {len(itinerary)})", flush=True)
+            return {"success": True, "data": data, "itinerary": itinerary}
 
     except Exception as e:
         return {"success": False, "error": str(e)}
