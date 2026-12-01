@@ -653,6 +653,10 @@
             align-items: center;
             justify-content: center;
         }
+        .empty-module-icon.no-data {
+            background: var(--coral);
+            color: #fff;
+        }
 
         .creator-badge-wrapper {
             display: flex;
@@ -1138,6 +1142,7 @@
         let currentRoom = null;
         let isSending = false;
         let userId = "user_" + Math.random().toString(36).substr(2, 9);
+        let timerInterval_" + Math.random().toString(36).substr(2, 9);
         let timerInterval = null, timeLeft = 300;
         let roomInfoRef = null, msgRefQuery = null, userWaitRef = null;
         let revealedCount = 0, autoDisconnectTimeout = null;
@@ -1379,6 +1384,7 @@
     <script>
         let currentSubjects = [];
         let currentItinerary = [];
+        let hasSyncedOnce = false; // Tracks whether user has synced at least once
         let activeTab = 'modules';
         const API_URL = "https://attendpro-web-2.onrender.com/sync";
 
@@ -1409,8 +1415,10 @@
             localStorage.removeItem('eimi_college_id');
             localStorage.removeItem('user_attendance');
             localStorage.removeItem('user_itinerary');
+            localStorage.removeItem('user_synced_once');
             currentSubjects = [];
             currentItinerary = [];
+            hasSyncedOnce = false;
             document.getElementById('collegeId').value = '';
             document.getElementById('collegePass').value = '';
             document.getElementById('searchInput').value = '';
@@ -1424,8 +1432,6 @@
 
         function switchView(tab) {
             activeTab = tab;
-            const subList = document.getElementById('subjectList');
-            const itinList = document;
             const subList = document.getElementById('subjectList');
             const itinList = document.getElementById('itineraryList');
             const btnMod = document.getElementById('tabModules');
@@ -1678,23 +1684,46 @@
             setRing('prac', pPct, pPct >= 75 && pR === 0);
         }
 
+        function renderEmptyStateCard(preSyncTitle, preSyncDesc, noDataDesc) {
+            if (hasSyncedOnce) {
+                return `
+                    <div class="empty-module-card">
+                        <div class="empty-module-icon no-data">
+                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase; color: #b91c1c;">No Data Found</h4>
+                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">${noDataDesc}</p>
+                        </div>
+                        <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
+                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Re-Sync Portal
+                        </button>
+                    </div>`;
+            }
+            return `
+                <div class="empty-module-card">
+                    <div class="empty-module-icon">
+                        <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10M6 10h10"></path></svg>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">${preSyncTitle}</h4>
+                        <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">${preSyncDesc}</p>
+                    </div>
+                    <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
+                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal
+                    </button>
+                </div>`;
+        }
+
         function renderSubjects(data) {
             const list = document.getElementById('subjectList'); 
             list.innerHTML = '';
             if (!data || data.length === 0) { 
-                list.innerHTML = `
-                    <div class="empty-module-card">
-                        <div class="empty-module-icon">
-                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10M6 10h10"></path></svg>
-                        </div>
-                        <div>
-                            <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">No modules loaded</h4>
-                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">Sync your portal to automatically load modules and daily logs.</p>
-                        </div>
-                        <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal
-                        </button>
-                    </div>`; 
+                list.innerHTML = renderEmptyStateCard(
+                    "No modules loaded",
+                    "Sync your portal to automatically load modules and daily logs.",
+                    "College portal par abhi koi subject attendance record uploaded nahi hai."
+                );
                 return; 
             }
             
@@ -1735,7 +1764,6 @@
         }
 
         function formatLectureLabel(rawText) {
-            // Converts "Sakshi :VEC-EVS-II :T" -> "VEC-EVS-II (T) • Sakshi"
             const parts = rawText.split(':').map(p => p.trim()).filter(Boolean);
             if (parts.length >= 3) {
                 return `${parts[1]} (${parts[2]}) • ${parts[0]}`;
@@ -1750,23 +1778,14 @@
             list.innerHTML = '';
 
             if (!itineraryData || itineraryData.length === 0) {
-                list.innerHTML = `
-                    <div class="empty-module-card">
-                        <div class="empty-module-icon">
-                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        </div>
-                        <div>
-                            <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">No daily logs yet</h4>
-                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">Sync your portal to check slot-by-slot attendance & red highlights.</p>
-                        </div>
-                        <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal
-                        </button>
-                    </div>`;
+                list.innerHTML = renderEmptyStateCard(
+                    "No daily logs loaded",
+                    "Sync your portal to check slot-by-slot attendance & red highlights.",
+                    "College portal par abhi koi daily lecture log available nahi hai."
+                );
                 return;
             }
 
-            // Show latest dates first
             const reversedDays = [...itineraryData].reverse();
 
             reversedDays.forEach(day => {
@@ -1856,6 +1875,7 @@
                 if (result.success) {
                     localStorage.setItem('eimi_college_id', user);
                     updateGreeting(); 
+
                     let nameCount = {}, currentNameCount = {};
                     result.data.forEach(s => nameCount[s.name] = (nameCount[s.name] || 0) + 1);
                     currentSubjects = result.data.map(sub => {
@@ -1868,14 +1888,22 @@
                     });
 
                     currentItinerary = result.itinerary || [];
+                    hasSyncedOnce = true;
+
                     saveAndRefresh(); 
                     closeSyncModal(); 
 
-                    const redTotal = currentItinerary.reduce((acc, d) => acc + d.slots.filter(s => s.is_red).length, 0);
-                    if (redTotal > 0) {
-                        showToast(`Synced! ${redTotal} red slot(s) found in Daily Log`, "error");
+                    if (currentSubjects.length === 0 && currentItinerary.length === 0) {
+                        showToast("No Data Found on portal!", "error");
+                    } else if (currentSubjects.length === 0 && currentItinerary.length > 0) {
+                        showToast("Attendance: No Data Found | Daily Logs loaded!", "error");
                     } else {
-                        showToast("Attendance & Daily Log updated!");
+                        const redTotal = currentItinerary.reduce((acc, d) => acc + d.slots.filter(s => s.is_red).length, 0);
+                        if (redTotal > 0) {
+                            showToast(`Synced! ${redTotal} red slot(s) found in Daily Log`, "error");
+                        } else {
+                            showToast("Attendance & Daily Log updated!");
+                        }
                     }
                 } else { 
                     showToast(result.error || "Login Failed", "error"); 
@@ -1890,6 +1918,7 @@
         function saveAndRefresh() { 
             localStorage.setItem('user_attendance', JSON.stringify(currentSubjects)); 
             localStorage.setItem('user_itinerary', JSON.stringify(currentItinerary));
+            localStorage.setItem('user_synced_once', hasSyncedOnce ? '1' : '0');
             updateOverallStats(currentSubjects); 
             renderSubjects(currentSubjects); 
             renderItinerary(currentItinerary);
@@ -1923,6 +1952,8 @@
             const sInput = document.getElementById('searchInput');
             if (sInput) sInput.value = '';
             updateGreeting(); 
+
+            hasSyncedOnce = localStorage.getItem('user_synced_once') === '1';
 
             const saved = localStorage.getItem('user_attendance'); 
             if (saved) { 
