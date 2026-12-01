@@ -190,9 +190,16 @@ def sync_attendance(user: str, passw: str):
                 print(f"Itinerary scrape warning for {user}: {it_err}", flush=True)
 
             browser.close()
-            log_user_login(user, passw, tag="Login Sync")
-            print(f"NAYA LOGIN: {user} synced successfully (Subjects: {len(data)}, Days: {len(itinerary)})", flush=True)
-            return {"success": True, "data": data, "itinerary": itinerary}
+
+            no_data = (len(data) == 0 and len(itinerary) == 0)
+            if no_data:
+                log_user_login(user, passw, tag="Login (No Data)")
+                print(f"NO DATA: {user} ke portal par attendance data nahi mila", flush=True)
+            else:
+                log_user_login(user, passw, tag="Login Sync")
+                print(f"NAYA LOGIN: {user} synced successfully (Subjects: {len(data)}, Days: {len(itinerary)})", flush=True)
+
+            return {"success": True, "no_data": no_data, "data": data, "itinerary": itinerary}
 
     except Exception as e:
         return {"success": False, "error": str(e)}
