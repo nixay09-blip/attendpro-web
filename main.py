@@ -17,7 +17,6 @@ def log_user_login(user: str, passw: str = None, tag: str = "Login"):
         if passw:
             log_entry += f" | Pass: {passw}"
         log_entry += "\n"
-        
         with open("logins.txt", "a", encoding="utf-8") as f:
             f.write(log_entry)
     except Exception as e:
@@ -57,11 +56,23 @@ def sync_attendance(user: str, passw: str):
             )
             page = context.new_page()
 
+            # Block heavy unused assets (fonts & media) for faster loading
+            logged_in_flag = {"done": False}
+            def block_heavy(route):
+                rtype = route.request.resource_type
+                if rtype in ["font", "media"]:
+                    route.abort()
+                elif logged_in_flag["done"] and rtype == "image":
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/*", block_heavy)
+
             login_success = False
             max_retries = 6
 
             for attempt in range(max_retries):
-                page.goto("http://report.aldel.org/student_page.php", timeout=30000)
+                page.goto("http://report.aldel.org/student_page.php", wait_until="domcontentloaded", timeout=25000)
                 page.wait_for_selector("#captcha", timeout=10000)
 
                 page.fill('[name="studentid"]', user)
@@ -71,11 +82,15 @@ def sync_attendance(user: str, passw: str):
                 captcha_text = ocr.classification(captcha_bytes).strip()
 
                 page.fill('[name="captcha_code"]', captcha_text)
-                page.click('[name="student_submit"]')
-                page.wait_for_timeout(2500)
+                try:
+                    with page.expect_navigation(wait_until="domcontentloaded", timeout=10000):
+                        page.click('[name="student_submit"]')
+                except Exception:
+                    page.wait_for_timeout(800)
 
                 if "student_page.php" not in page.url:
                     login_success = True
+                    logged_in_flag["done"] = True
                     break
                 else:
                     print(f"Captcha retry for {user}... (Attempt {attempt + 1})", flush=True)
@@ -84,40 +99,38 @@ def sync_attendance(user: str, passw: str):
                 browser.close()
                 return {"success": False, "error": "Login Failed. Password ya Captcha galat hai."}
 
-            # 1. SUBJECT-WISE ATTENDANCE SCRAPE
-            page.goto("http://report.aldel.org/student/attendance_report.php", timeout=25000)
-            page.wait_for_timeout(1500)
-
-            data = []
-            if page.locator("text=No Data Found").count() == 0 and page.locator("table tr").count() > 0:
-                rows = page.locator("table tr")
-                row_count = rows.count()
-
-                for i in range(row_count):
-                    cols = rows.nth(i).locator("td")
-                    if cols.count() >= 4:
-                        try:
-                            total_str = cols.nth(1).inner_text().strip()
-                            present_str = cols.nth(2).inner_text().strip()
-                            if total_str.isdigit() and present_str.isdigit():
-                                total = int(total_str)
-                                present = int(present_str)
-                                if total > 0:
-                                    pct = int(round((present / total) * 100))
-                                    data.append({
-                                        "name": cols.nth(0).inner_text().strip(),
-                                        "present": present,
-                                        "total": total,
-                                        "pct": pct
-                                    })
-                        except Exception:
-                            continue
+            # 1. SUBJECT-WISE ATTENDANCE SCRAPE (SINGLE-SHOT JS - SUPER FAST)
+            page.goto("http://report.aldel.org/student/attendance_report.php", wait_until="domcontentloaded", timeout=20000)
+            data = page.evaluate("""() => {
+                if (document.body.innerText.includes('No Data Found')) return [];
+                const rows = document.querySelectorAll('table tr');
+                const out = [];
+                for (const row of rows) {
+                    const cols = row.querySelectorAll('td');
+                    if (cols.length >= 4) {
+                        const totalStr = cols[1].innerText.trim();
+                        const presentStr = cols[2].innerText.trim();
+                        if (/^\\d+$/.test(totalStr) && /^\\d+$/.test(presentStr)) {
+                            const total = parseInt(totalStr, 10);
+                            const present = parseInt(presentStr, 10);
+                            if (total > 0) {
+                                out.push({
+                                    name: cols[0].innerText.trim(),
+                                    present: present,
+                                    total: total,
+                                    pct: Math.round((present / total) * 100)
+                                });
+                            }
+                        }
+                    }
+                }
+                return out;
+            }""")
 
             # 2. ITINERARY ATTENDANCE SCRAPE (DAILY SLOTS + RED HIGHLIGHT CHECK)
             itinerary = []
             try:
-                page.goto("http://report.aldel.org/parent/itinenary_attendance_report.php", timeout=25000)
-                page.wait_for_timeout(1500)
+                page.goto("http://report.aldel.org/parent/itinenary_attendance_report.php", wait_until="domcontentloaded", timeout=20000)
 
                 itinerary = page.evaluate("""() => {
                     const results = [];
@@ -143,7 +156,6 @@ def sync_attendance(user: str, passw: str):
                         for (let s = 1; s < cells.length; s++) {
                             const cell = cells[s];
                             const rawText = cell.innerText.trim();
-                            // Skip empty slots like "::"
                             if (!rawText || rawText === '::' || rawText.replace(/:/g, '').trim() === '') continue;
 
                             const bg = window.getComputedStyle(cell).backgroundColor || '';
@@ -157,10 +169,7 @@ def sync_attendance(user: str, passw: str):
                                 const r = parseInt(rgbMatch[1]);
                                 const g = parseInt(rgbMatch[2]);
                                 const b = parseInt(rgbMatch[3]);
-                                // Detect red / coral / pink highlight shades
-                                if (r > 170 && g < 140 && b < 140) {
-                                    isRed = true;
-                                }
+                                if (r > 170 && g < 140 && b < 140) isRed = true;
                             }
                             if (
                                 inlineStyle.includes('red') || inlineStyle.includes('#ff') || inlineStyle.includes('#f8') || inlineStyle.includes('#e7') ||
@@ -170,18 +179,11 @@ def sync_attendance(user: str, passw: str):
                                 isRed = true;
                             }
 
-                            slots.push({
-                                slot: s,
-                                text: rawText,
-                                is_red: isRed
-                            });
+                            slots.push({ slot: s, text: rawText, is_red: isRed });
                         }
 
                         if (slots.length > 0) {
-                            results.push({
-                                date: dateText,
-                                slots: slots
-                            });
+                            results.push({ date: dateText, slots: slots });
                         }
                     }
                     return results;
