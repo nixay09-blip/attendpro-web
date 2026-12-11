@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>EIMI - Campus Hub</title>
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-512.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#FFE54C">
+    <meta name="theme-color" content="#0c0c0e">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="EIMI">
 
     <!-- EARLY PWA INSTALL EVENT LISTENER -->
@@ -997,7 +997,7 @@
         <!-- HEADER -->
         <header class="header">
             <div class="logo-container">
-                <img src="logo.jpg" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <img src="icon-192.png" alt="Logo" class="logo-img" onerror="this.src='logo.jpg'">
                 <div class="title-area">
                     <h1>EIMI</h1>
                     <p id="userGreeting"><span class="live-dot"></span> Campus Hub</p>
@@ -1921,6 +1921,9 @@
             const user = document.getElementById('collegeId').value.trim(); 
             const pass = document.getElementById('collegePass').value.trim(); 
             if (!user || !pass) return showToast("Credentials required!", "error"); 
+
+            const prevUser = localStorage.getItem('eimi_college_id');
+            const wasLoggedIn = Boolean(prevUser && prevUser.trim() !== '' && hasSyncedOnce);
             
             document.getElementById('authForm').style.display = 'none'; 
             document.getElementById('syncModalContent').classList.add('game-mode-active');
@@ -1953,15 +1956,10 @@
 
                     if (currentSubjects.length === 0 && currentItinerary.length === 0) {
                         showToast("No Data Found on portal!", "error");
-                    } else if (currentSubjects.length === 0 && currentItinerary.length > 0) {
-                        showToast("Attendance: No Data Found | Daily Logs loaded!", "error");
+                    } else if (wasLoggedIn) {
+                        showToast("Attendance updated!");
                     } else {
-                        const redTotal = currentItinerary.reduce((acc, d) => acc + d.slots.filter(s => s.is_red).length, 0);
-                        if (redTotal > 0) {
-                            showToast(`Synced! ${redTotal} red slot(s) found in Daily Log`, "error");
-                        } else {
-                            showToast("Attendance & Daily Log updated!");
-                        }
+                        showToast("Attendance loaded!");
                     }
                 } else { 
                     showToast(result.error || "Login Failed", "error"); 
@@ -2041,7 +2039,6 @@
     <script>
         const installBtn = document.getElementById('installAppBtn');
 
-        // Hide install button if already running as installed standalone app
         if (window.matchMedia('(display-mode: standalone)').matches && installBtn) {
             installBtn.style.display = 'none';
         }
@@ -2064,7 +2061,7 @@
                 if (isIOS) {
                     showToast("Safari Share (↑) → 'Add to Home Screen' dabao!");
                 } else {
-                    showToast("Chrome mein kholo ya menu (⋮) → 'Install App' dabao!");
+                    showToast("Chrome menu (⋮) → 'Add to Home screen' dabao!");
                 }
             }
         }
