@@ -7,957 +7,142 @@
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#FFE54C">
-    
-    <!-- VERCEL ANALYTICS & INSIGHTS -->
     <script defer src="/_vercel/insights/script.js"></script>
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-    
     <style>
-        /* 1. ORIGINAL LOGO FONT */
-        @font-face { 
-            font-family: 'Blanka'; 
-            src: url('blanka.otf') format('opentype'); 
-        }
-
-        /* 2. LOCAL MONUMENT EXTENDED */
-        @font-face {
-            font-family: 'Monument Extended';
-            src: url('monumentextended-ultrabold.otf') format('opentype');
-            font-weight: 800;
-        }
-
-        @font-face {
-            font-family: 'Monument Extended';
-            src: url('monumentextended-regular.otf') format('opentype');
-            font-weight: 400;
-        }
-
+        @font-face { font-family: 'Blanka'; src: url('blanka.otf') format('opentype'); }
+        @font-face { font-family: 'Monument Extended'; src: url('monumentextended-ultrabold.otf') format('opentype'); font-weight: 800; }
+        @font-face { font-family: 'Monument Extended'; src: url('monumentextended-regular.otf') format('opentype'); font-weight: 400; }
         :root {
-            --bg: #FAF5EA;
-            --border: #0c0c0e;
-            --yellow: #FFE54C;
-            --green: #9EEB68;
-            --coral: #FF6666;
-            --cyan: #5EEAD4;
-            --cyan-light: #A5F3FC;
-            --text: #0c0c0e;
-            --muted: #595963;
-            --shadow-sm: 2.5px 2.5px 0px var(--border);
-            --shadow: 4px 4px 0px var(--border);
-            --shadow-lg: 6px 6px 0px var(--border);
+            --bg: #FAF5EA; --border: #0c0c0e; --yellow: #FFE54C; --green: #9EEB68;
+            --coral: #FF6666; --cyan: #5EEAD4; --cyan-light: #A5F3FC; --text: #0c0c0e; --muted: #595963;
+            --shadow-sm: 2.5px 2.5px 0px var(--border); --shadow: 4px 4px 0px var(--border); --shadow-lg: 6px 6px 0px var(--border);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Space Grotesk', sans-serif;
-            scrollbar-width: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; scrollbar-width: none; -webkit-tap-highlight-color: transparent; }
         *::-webkit-scrollbar { display: none; }
-
         body {
             background-color: var(--bg);
-            background-image: 
-                linear-gradient(rgba(12, 12, 14, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(12, 12, 14, 0.05) 1px, transparent 1px);
-            background-size: 24px 24px;
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            padding: clamp(12px, 2.5vw, 24px);
-            min-height: 100vh;
+            background-image: linear-gradient(rgba(12, 12, 14, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(12, 12, 14, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px; color: var(--text); display: flex; justify-content: center; padding: clamp(12px, 2.5vw, 24px); min-height: 100vh;
         }
-
-        .container {
-            width: 100%;
-            max-width: 540px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .svg-icon {
-            width: 15px;
-            height: 15px;
-            stroke-width: 2.4;
-            stroke: currentColor;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            flex-shrink: 0;
-        }
-
-        /* HEADER */
-        .header {
-            background: #fff;
-            border: 3px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-            padding: 14px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .logo-img {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            border: 2.5px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            object-fit: cover;
-            background: var(--yellow);
-        }
-        .title-area h1 {
-            font-family: 'Blanka', sans-serif;
-            font-size: 28px;
-            letter-spacing: 2px;
-            line-height: 1;
-        }
-        .title-area p {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 4px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-transform: uppercase;
-        }
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green);
-            border: 1.5px solid var(--border);
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        /* BUTTONS */
-        .btn {
-            background: #fff;
-            border: 2.5px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            color: var(--text);
-            padding: 7px 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-transform: uppercase;
-            transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
-        }
-        .btn:hover {
-            transform: translate(-1.5px, -1.5px);
-            box-shadow: var(--shadow);
-        }
-        .btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: none;
-        }
-
-        .btn-pulse-alive {
-            background: var(--yellow) !important;
-            animation: matchPulse 2.8s ease-in-out infinite;
-        }
-        .btn-pulse-alive:hover {
-            animation-play-state: paused;
-            transform: translate(-1.5px, -1.5px);
-            box-shadow: var(--shadow);
-        }
-
-        @keyframes matchPulse {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            15% { transform: rotate(-3deg) scale(1.04); }
-            30% { transform: rotate(3deg) scale(1.04); }
-            45% { transform: rotate(-2deg) scale(1.02); }
-            60% { transform: rotate(1deg) scale(1.02); }
-            75% { transform: rotate(0deg) scale(1); }
-        }
-
-        .btn-logout { 
-            background: #FF4D4D !important; 
-            color: #ffffff !important; 
-            border: 2.5px solid var(--border) !important;
-            box-shadow: var(--shadow-sm) !important;
-            font-weight: 800 !important;
-        }
-        .btn-logout:hover {
-            background: #ff3333 !important;
-            transform: translate(-1.5px, -1.5px);
-            box-shadow: var(--shadow) !important;
-        }
-
-        .btn-reveal-prime {
-            background: var(--yellow) !important;
-            color: var(--text) !important;
-            border: 2.5px solid var(--border) !important;
-            box-shadow: var(--shadow-sm) !important;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            text-transform: uppercase;
-        }
-        .btn-reveal-prime:hover {
-            background: #ffd814 !important;
-            transform: translate(-1.5px, -1.5px);
-            box-shadow: var(--shadow) !important;
-        }
-
-        .btn-chat-exit,
-        .btn-cancel,
-        .btn-close {
-            background: var(--coral) !important;
-            color: #ffffff !important;
-            border: 2.5px solid var(--border) !important;
-            box-shadow: var(--shadow-sm) !important;
-            font-weight: 800 !important;
-        }
-        .btn-chat-exit:hover,
-        .btn-cancel:hover,
-        .btn-close:hover {
-            background: #e64545 !important;
-            transform: translate(-1.5px, -1.5px);
-            box-shadow: var(--shadow) !important;
-        }
-
-        .btn-add-action:hover,
-        .btn-add-action:active {
-            background: var(--green) !important;
-            border-color: var(--border) !important;
-            color: #0c0c0e !important;
-        }
-
-        .btn-sync-action:hover,
-        .btn-sync-action:active {
-            background: var(--cyan-light) !important;
-            border-color: var(--border) !important;
-            color: #0c0c0e !important;
-        }
-
-        /* LAYOUT & CARDS */
-        .desktop-content-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            width: 100%;
-        }
-
-        .desktop-sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .desktop-main {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .stats-wrapper {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .overall-card {
-            background: #fff;
-            border: 3px solid var(--border);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex: 1 1 180px;
-        }
-
-        .overall-info h3 {
-            font-family: 'Monument Extended', sans-serif !important;
-            font-weight: 800 !important;
-            font-size: 15px !important;
-            color: var(--text) !important;
-            letter-spacing: 0.5px !important;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-        }
-
-        .overall-info h2 {
-            font-family: 'Space Grotesk', sans-serif !important;
-            font-size: 11px !important;
-            font-weight: 900 !important;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 8px;
-            border-radius: 8px;
-            border: 2px solid var(--border);
-            box-shadow: 1.5px 1.5px 0px var(--border);
-            width: fit-content;
-            margin-top: 3px;
-        }
-
-        .overall-ring {
-            font-family: 'Space Mono', monospace;
-            font-size: 15px;
-            font-weight: 700;
-            border-radius: 12px;
-            padding: 6px 10px;
-            border: 2.5px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            background: #fff;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 12px 14px;
-            background: #fff;
-            border: 3px solid var(--border);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 700;
-            outline: none;
-        }
-        .search-box:focus {
-            transform: translate(-1px, -1px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .section-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .section-title {
-            font-family: 'Monument Extended', sans-serif !important;
-            font-weight: 800 !important;
-            font-size: 18px !important;
-            color: var(--text) !important;
-            letter-spacing: 0.5px !important;
-            text-transform: uppercase;
-        }
-
-        /* VIEW TABS (SLIDING PILL: MODULES VS DAILY LOG) */
-        .view-tabs {
-            position: relative;
-            display: flex;
-            gap: 6px;
-            background: #fff;
-            padding: 4px;
-            border: 2.5px solid var(--border);
-            border-radius: 12px;
-            box-shadow: var(--shadow-sm);
-        }
-        .tab-slider {
-            position: absolute;
-            top: 4px;
-            bottom: 4px;
-            left: 4px;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            box-shadow: 1.5px 1.5px 0px var(--border);
-            background: var(--green);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
-            z-index: 1;
-            pointer-events: none;
-        }
-        .tab-btn {
-            position: relative;
-            z-index: 2;
-            background: transparent;
-            border: 2px solid transparent;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            text-transform: uppercase;
-            color: var(--muted);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.2s ease;
-        }
-        .tab-btn.active {
-            color: var(--text);
-        }
-        .red-alert-pill {
-            background: var(--coral);
-            color: #fff;
-            border: 1.5px solid var(--border);
-            padding: 1px 5px;
-            border-radius: 6px;
-            font-family: 'Space Mono', monospace;
-            font-size: 10px;
-        }
-
-        .subject-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .subject-card {
-            background: #fff;
-            border: 3px solid var(--border);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            transition: transform 0.1s, box-shadow 0.1s;
-        }
-        .subject-card:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: var(--shadow-lg);
-        }
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-        }
-        .subject-info h4 {
-            font-size: 15px;
-            font-weight: 800;
-            margin-bottom: 2px;
-            line-height: 1.3;
-        }
-        .status-tag {
-            font-size: 11px;
-            font-weight: 700;
-            margin-top: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 8px;
-            border-radius: 8px;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow-sm);
-        }
+        .container { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 16px; }
+        .svg-icon { width: 15px; height: 15px; stroke-width: 2.4; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+        .header { background: #fff; border: 3px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 42px; height: 42px; border-radius: 12px; border: 2.5px solid var(--border); box-shadow: var(--shadow-sm); object-fit: cover; background: var(--yellow); }
+        .title-area h1 { font-family: 'Blanka', sans-serif; font-size: 28px; letter-spacing: 2px; line-height: 1; }
+        .title-area p { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 800; display: flex; align-items: center; gap: 6px; text-transform: uppercase; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 1.5px solid var(--border); }
+        .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .btn { background: #fff; border: 2.5px solid var(--border); box-shadow: var(--shadow-sm); color: var(--text); padding: 7px 12px; border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; text-transform: uppercase; transition: transform 0.1s, box-shadow 0.1s, background 0.1s; }
+        .btn:hover { transform: translate(-1.5px, -1.5px); box-shadow: var(--shadow); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+        .btn-pulse-alive { background: var(--yellow) !important; animation: matchPulse 2.8s ease-in-out infinite; }
+        .btn-pulse-alive:hover { animation-play-state: paused; transform: translate(-1.5px, -1.5px); box-shadow: var(--shadow); }
+        @keyframes matchPulse { 0%, 100% { transform: rotate(0deg) scale(1); } 15% { transform: rotate(-3deg) scale(1.04); } 30% { transform: rotate(3deg) scale(1.04); } 45% { transform: rotate(-2deg) scale(1.02); } 60% { transform: rotate(1deg) scale(1.02); } 75% { transform: rotate(0deg) scale(1); } }
+        .btn-logout { background: #FF4D4D !important; color: #ffffff !important; border: 2.5px solid var(--border) !important; box-shadow: var(--shadow-sm) !important; font-weight: 800 !important; }
+        .btn-logout:hover { background: #ff3333 !important; transform: translate(-1.5px, -1.5px); box-shadow: var(--shadow) !important; }
+        .btn-reveal-prime { background: var(--yellow) !important; color: var(--text) !important; border: 2.5px solid var(--border) !important; box-shadow: var(--shadow-sm) !important; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-transform: uppercase; }
+        .btn-reveal-prime:hover { background: #ffd814 !important; transform: translate(-1.5px, -1.5px); box-shadow: var(--shadow) !important; }
+        .btn-chat-exit, .btn-cancel, .btn-close { background: var(--coral) !important; color: #ffffff !important; border: 2.5px solid var(--border) !important; box-shadow: var(--shadow-sm) !important; font-weight: 800 !important; }
+        .btn-chat-exit:hover, .btn-cancel:hover, .btn-close:hover { background: #e64545 !important; transform: translate(-1.5px, -1.5px); box-shadow: var(--shadow) !important; }
+        .btn-add-action:hover, .btn-add-action:active { background: var(--green) !important; border-color: var(--border) !important; color: #0c0c0e !important; }
+        .btn-sync-action:hover, .btn-sync-action:active { background: var(--cyan-light) !important; border-color: var(--border) !important; color: #0c0c0e !important; }
+        .desktop-content-grid { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+        .desktop-sidebar { display: flex; flex-direction: column; gap: 14px; }
+        .desktop-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+        .stats-wrapper { display: flex; gap: 12px; flex-wrap: wrap; }
+        .overall-card { background: #fff; border: 3px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex: 1 1 180px; }
+        .overall-info h3 { font-family: 'Monument Extended', sans-serif !important; font-weight: 800 !important; font-size: 15px !important; color: var(--text) !important; letter-spacing: 0.5px !important; margin-bottom: 4px; text-transform: uppercase; }
+        .overall-info h2 { font-family: 'Space Grotesk', sans-serif !important; font-size: 11px !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: 0.6px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; border: 2px solid var(--border); box-shadow: 1.5px 1.5px 0px var(--border); width: fit-content; margin-top: 3px; }
+        .overall-ring { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; border-radius: 12px; padding: 6px 10px; border: 2.5px solid var(--border); box-shadow: var(--shadow-sm); background: #fff; }
+        .search-box { width: 100%; padding: 12px 14px; background: #fff; border: 3px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); color: var(--text); font-size: 13px; font-weight: 700; outline: none; }
+        .search-box:focus { transform: translate(-1px, -1px); box-shadow: var(--shadow-lg); }
+        .section-header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .section-title { font-family: 'Monument Extended', sans-serif !important; font-weight: 800 !important; font-size: 18px !important; color: var(--text) !important; letter-spacing: 0.5px !important; text-transform: uppercase; }
+        .view-tabs { position: relative; display: flex; gap: 6px; background: #fff; padding: 4px; border: 2.5px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); }
+        .tab-slider { position: absolute; top: 4px; bottom: 4px; left: 4px; border: 2px solid var(--border); border-radius: 8px; box-shadow: 1.5px 1.5px 0px var(--border); background: var(--green); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease; z-index: 1; pointer-events: none; }
+        .tab-btn { position: relative; z-index: 2; background: transparent; border: 2px solid transparent; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; transition: color 0.2s ease; }
+        .tab-btn.active { color: var(--text); }
+        .red-alert-pill { background: var(--coral); color: #fff; border: 1.5px solid var(--border); padding: 1px 5px; border-radius: 6px; font-family: 'Space Mono', monospace; font-size: 10px; }
+        .subject-list { display: flex; flex-direction: column; gap: 12px; }
+        .subject-card { background: #fff; border: 3px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.1s, box-shadow 0.1s; }
+        .subject-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .subject-info h4 { font-size: 15px; font-weight: 800; margin-bottom: 2px; line-height: 1.3; }
+        .status-tag { font-size: 11px; font-weight: 700; margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--border); box-shadow: var(--shadow-sm); }
         .status-tag.safe { background: #DCFCE7; color: #15803d; }
         .status-tag.risk { background: #FEE2E2; color: #b91c1c; }
-
-        .percentage {
-            font-family: 'Space Mono', monospace;
-            font-weight: 700;
-            font-size: 20px;
-            padding: 4px 8px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            box-shadow: var(--shadow-sm);
-            background: #fff;
-        }
-
-        .progress-bg {
-            width: 100%;
-            height: 12px;
-            background: #FAF5EA;
-            border: 2.5px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            border-right: 2px solid var(--border);
-            transition: width 0.3s ease;
-        }
-
-        .quick-actions {
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-            padding-top: 4px;
-        }
-        .action-btn {
-            background: #fff;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            color: var(--text);
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            text-transform: uppercase;
-        }
-        .action-btn:hover {
-            transform: translate(-1px, -1px);
-            box-shadow: 3.5px 3.5px 0px var(--border);
-        }
-        .action-btn:active {
-            transform: translate(1.5px, 1.5px);
-            box-shadow: none;
-        }
-
+        .percentage { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 20px; padding: 4px 8px; border: 2px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); background: #fff; }
+        .progress-bg { width: 100%; height: 12px; background: #FAF5EA; border: 2.5px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .progress-fill { height: 100%; border-right: 2px solid var(--border); transition: width 0.3s ease; }
+        .quick-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 4px; }
+        .action-btn { background: #fff; border: 2px solid var(--border); box-shadow: var(--shadow-sm); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 5px; text-transform: uppercase; }
+        .action-btn:hover { transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0px var(--border); }
+        .action-btn:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
         .action-btn.btn-present .svg-icon { stroke: #16a34a !important; }
         .action-btn.btn-bunk .svg-icon { stroke: #dc2626 !important; }
-
-        .action-btn.btn-present:hover,
-        .action-btn.btn-present:active {
-            background: var(--green) !important;
-            border-color: var(--border) !important;
-            color: #0c0c0e !important;
-        }
-        .action-btn.btn-present:hover .svg-icon,
-        .action-btn.btn-present:active .svg-icon { stroke: #0c0c0e !important; }
-
-        .action-btn.btn-bunk:hover,
-        .action-btn.btn-bunk:active {
-            background: var(--coral) !important;
-            border-color: var(--border) !important;
-            color: #0c0c0e !important;
-        }
-        .action-btn.btn-bunk:hover .svg-icon,
-        .action-btn.btn-bunk:active .svg-icon { stroke: #0c0c0e !important; }
-
-        /* ITINERARY / DAILY LOG CARDS */
-        .day-card {
-            background: #fff;
-            border: 3px solid var(--border);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .day-card.has-red {
-            border-color: var(--border);
-            background: #FFF9F9;
-        }
-        .day-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 8px;
-        }
-        .day-date {
-            font-family: 'Monument Extended', sans-serif;
-            font-size: 13px;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-        .day-badge {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 8px;
-            border: 2px solid var(--border);
-            text-transform: uppercase;
-        }
+        .action-btn.btn-present:hover, .action-btn.btn-present:active { background: var(--green) !important; border-color: var(--border) !important; color: #0c0c0e !important; }
+        .action-btn.btn-present:hover .svg-icon, .action-btn.btn-present:active .svg-icon { stroke: #0c0c0e !important; }
+        .action-btn.btn-bunk:hover, .action-btn.btn-bunk:active { background: var(--coral) !important; border-color: var(--border) !important; color: #0c0c0e !important; }
+        .action-btn.btn-bunk:hover .svg-icon, .action-btn.btn-bunk:active .svg-icon { stroke: #0c0c0e !important; }
+        .day-card { background: #fff; border: 3px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+        .day-card.has-red { border-color: var(--border); background: #FFF9F9; }
+        .day-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+        .day-date { font-family: 'Monument Extended', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+        .day-badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; border: 2px solid var(--border); text-transform: uppercase; }
         .day-badge.ok { background: #DCFCE7; color: #15803d; }
         .day-badge.warn { background: var(--coral); color: #fff; }
-
-        .slot-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .slot-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 12px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            box-shadow: 2px 2px 0px var(--border);
-            background: #F4FCEB;
-        }
-        .slot-item.is-red {
-            background: #FEE2E2;
-            border-color: var(--border);
-        }
-        .slot-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-        .slot-num {
-            font-family: 'Space Mono', monospace;
-            font-size: 11px;
-            font-weight: 700;
-            background: #fff;
-            border: 2px solid var(--border);
-            padding: 2px 6px;
-            border-radius: 6px;
-            flex-shrink: 0;
-        }
-        .slot-title {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .slot-status-pill {
-            font-size: 10px;
-            font-weight: 900;
-            padding: 3px 7px;
-            border-radius: 6px;
-            border: 1.5px solid var(--border);
-            text-transform: uppercase;
-            flex-shrink: 0;
-        }
+        .slot-grid { display: flex; flex-direction: column; gap: 8px; }
+        .slot-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border: 2px solid var(--border); border-radius: 10px; box-shadow: 2px 2px 0px var(--border); background: #F4FCEB; }
+        .slot-item.is-red { background: #FEE2E2; border-color: var(--border); }
+        .slot-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .slot-num { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; background: #fff; border: 2px solid var(--border); padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
+        .slot-title { font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .slot-status-pill { font-size: 10px; font-weight: 900; padding: 3px 7px; border-radius: 6px; border: 1.5px solid var(--border); text-transform: uppercase; flex-shrink: 0; }
         .slot-status-pill.marked { background: var(--green); color: var(--text); }
         .slot-status-pill.unmarked { background: var(--coral); color: #fff; }
-
-        .empty-module-card {
-            background: #fff;
-            border: 3px solid var(--border);
-            border-radius: 20px;
-            box-shadow: var(--shadow-lg);
-            padding: 36px 20px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-        }
-        .empty-module-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--yellow);
-            border: 2.5px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .empty-module-icon.no-data {
-            background: var(--coral);
-            color: #fff;
-        }
-
-        .creator-badge-wrapper {
-            display: flex;
-            justify-content: center;
-            margin: 20px 0 10px;
-        }
-        .creator-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: var(--cyan);
-            border: 2.5px solid var(--border);
-            box-shadow: var(--shadow);
-            text-transform: uppercase;
-        }
-        .creator-beacon {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green);
-            border: 1.5px solid var(--border);
-        }
-        .creator-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: 0.5px;
-        }
-        .creator-name {
-            font-size: 12px;
-            font-weight: 900;
-            color: var(--text);
-            letter-spacing: 1px;
-        }
-
-        /* MODALS */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(12, 12, 14, 0.65);
-            backdrop-filter: blur(4px);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 16px;
-            overflow-y: auto;
-        }
-        .modal-content {
-            background: #fff;
-            border: 3.5px solid var(--border);
-            border-radius: 20px;
-            box-shadow: var(--shadow-lg);
-            padding: 20px;
-            width: 100%;
-            max-width: 400px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin: auto;
-            max-height: calc(100vh - 32px);
-            box-sizing: border-box;
-        }
-
-        #syncModalContent.game-mode-active {
-            max-width: 840px;
-            width: min(840px, 94vw);
-            height: min(520px, 86vh);
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .sync-instruction {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--muted);
-            background: var(--bg);
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 12px;
-            box-shadow: var(--shadow-sm);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2.5px solid var(--border);
-            padding-bottom: 8px;
-        }
-        .modal-header h3 {
-            font-family: 'Monument Extended', sans-serif !important;
-            font-weight: 800 !important;
-            font-size: 17px !important;
-            color: var(--text) !important;
-            letter-spacing: 0.5px !important;
-            text-transform: uppercase;
-        }
-        .modal-input {
-            padding: 11px 13px;
-            border: 2.5px solid var(--border);
-            border-radius: 10px;
-            box-shadow: var(--shadow-sm);
-            font-size: 13px;
-            font-weight: 700;
-            outline: none;
-            width: 100%;
-        }
-        .modal-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chat-box {
-            height: 240px;
-            background: #ffffff !important;
-            border: 2.5px solid var(--border);
-            border-radius: 14px;
-            padding: 12px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
-        }
-        .msg-wrapper {
-            display: flex;
-            flex-direction: column;
-            max-width: 85%;
-        }
+        .empty-module-card { background: #fff; border: 3px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg); padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .empty-module-icon { width: 60px; height: 60px; background: var(--yellow); border: 2.5px solid var(--border); box-shadow: var(--shadow-sm); border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+        .empty-module-icon.no-data { background: var(--coral); color: #fff; }
+        .creator-badge-wrapper { display: flex; justify-content: center; margin: 20px 0 10px; }
+        .creator-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; background: var(--cyan); border: 2.5px solid var(--border); box-shadow: var(--shadow); text-transform: uppercase; }
+        .creator-beacon { width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 1.5px solid var(--border); }
+        .creator-label { font-size: 11px; font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+        .creator-name { font-size: 12px; font-weight: 900; color: var(--text); letter-spacing: 1px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(12, 12, 14, 0.65); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 1000; padding: 16px; overflow-y: auto; }
+        .modal-content { background: #fff; border: 3.5px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg); padding: 20px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; margin: auto; max-height: calc(100vh - 32px); box-sizing: border-box; }
+        #syncModalContent.game-mode-active { max-width: 840px; width: min(840px, 94vw); height: min(520px, 86vh); padding: 18px; display: flex; flex-direction: column; overflow: hidden; }
+        .sync-instruction { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow-sm); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid var(--border); padding-bottom: 8px; }
+        .modal-header h3 { font-family: 'Monument Extended', sans-serif !important; font-weight: 800 !important; font-size: 17px !important; color: var(--text) !important; letter-spacing: 0.5px !important; text-transform: uppercase; }
+        .modal-input { padding: 11px 13px; border: 2.5px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 13px; font-weight: 700; outline: none; width: 100%; }
+        .modal-footer { display: flex; justify-content: space-between; align-items: center; }
+        .chat-box { height: 240px; background: #ffffff !important; border: 2.5px solid var(--border); border-radius: 14px; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03); }
+        .msg-wrapper { display: flex; flex-direction: column; max-width: 85%; }
         .msg-wrapper.me { align-self: flex-end; align-items: flex-end; }
         .msg-wrapper.stranger { align-self: flex-start; align-items: flex-start; }
-        .msg {
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            line-height: 1.4;
-            word-break: break-word;
-        }
-
-        .msg-wrapper.me .msg { 
-            background: #FEF9C3 !important; 
-            color: #0c0c0e !important; 
-            border: 2.5px solid #0c0c0e !important;
-            box-shadow: 2.5px 2.5px 0px #0c0c0e !important;
-            border-bottom-right-radius: 2px; 
-        }
-
-        .msg-wrapper.stranger .msg { 
-            background: #ffffff !important; 
-            color: #0c0c0e !important; 
-            border: 2.5px solid #0c0c0e !important;
-            box-shadow: 2.5px 2.5px 0px #0c0c0e !important;
-            border-bottom-left-radius: 2px; 
-        }
-
+        .msg { padding: 8px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: 2px solid var(--border); box-shadow: var(--shadow-sm); line-height: 1.4; word-break: break-word; }
+        .msg-wrapper.me .msg { background: #FEF9C3 !important; color: #0c0c0e !important; border: 2.5px solid #0c0c0e !important; box-shadow: 2.5px 2.5px 0px #0c0c0e !important; border-bottom-right-radius: 2px; }
+        .msg-wrapper.stranger .msg { background: #ffffff !important; color: #0c0c0e !important; border: 2.5px solid #0c0c0e !important; box-shadow: 2.5px 2.5px 0px #0c0c0e !important; border-bottom-left-radius: 2px; }
         .msg-time { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 3px; }
-
-        .timer-text {
-            font-family: 'Space Mono', monospace;
-            font-size: 14px;
-            background: var(--yellow) !important;
-            color: var(--text);
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            padding: 3px 8px;
-            border-radius: 8px;
-            font-weight: 700;
-        }
-
-        .chat-input-bar {
-            display: flex;
-            align-items: center;
-            background: #ffffff;
-            border: 2.5px solid var(--border);
-            border-radius: 12px;
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-            width: 100%;
-        }
-        .chat-text-input {
-            flex: 1;
-            border: none;
-            outline: none;
-            padding: 12px 14px;
-            background: transparent;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .chat-send-btn {
-            background: transparent;
-            border: none;
-            border-left: 2.5px solid var(--border);
-            padding: 0 16px;
-            height: 100%;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text);
-        }
-
-        .game-container {
-            display: none;
-            flex-direction: column;
-            background: #fff;
-            border: 2.5px solid var(--border);
-            border-radius: 16px;
-            padding: 12px;
-            flex: 1;
-            min-height: 0;
-            height: 100%;
-            cursor: pointer;
-            gap: 8px;
-            box-sizing: border-box;
-        }
-        .game-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 6px;
-        }
-        .game-score-badge {
-            font-family: 'Space Mono', monospace;
-            font-size: 15px;
-            font-weight: 700;
-            background: var(--yellow);
-            padding: 3px 12px;
-            border-radius: 9px;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow-sm);
-        }
-        #canvasWrapper {
-            flex: 1;
-            min-height: 0;
-            width: 100%;
-            height: 100%;
-            background: #FFFDF9;
-            border: 2.5px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            position: relative;
-        }
-        #flappyCanvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #fff;
-            border: 3px solid var(--border);
-            box-shadow: var(--shadow);
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 800;
-            display: none;
-            z-index: 2000;
-            text-transform: uppercase;
-        }
+        .timer-text { font-family: 'Space Mono', monospace; font-size: 14px; background: var(--yellow) !important; color: var(--text); border: 2px solid var(--border); box-shadow: var(--shadow-sm); padding: 3px 8px; border-radius: 8px; font-weight: 700; }
+        .chat-input-bar { display: flex; align-items: center; background: #ffffff; border: 2.5px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); overflow: hidden; width: 100%; }
+        .chat-text-input { flex: 1; border: none; outline: none; padding: 12px 14px; background: transparent; font-size: 13px; font-weight: 700; color: var(--text); }
+        .chat-send-btn { background: transparent; border: none; border-left: 2.5px solid var(--border); padding: 0 16px; height: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); }
+        .game-container { display: none; flex-direction: column; background: #fff; border: 2.5px solid var(--border); border-radius: 16px; padding: 12px; flex: 1; min-height: 0; height: 100%; cursor: pointer; gap: 8px; box-sizing: border-box; }
+        .game-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+        .game-score-badge { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; background: var(--yellow); padding: 3px 12px; border-radius: 9px; border: 2px solid var(--border); box-shadow: var(--shadow-sm); }
+        #canvasWrapper { flex: 1; min-height: 0; width: 100%; height: 100%; background: #FFFDF9; border: 2.5px solid var(--border); border-radius: 12px; overflow: hidden; position: relative; }
+        #flappyCanvas { display: block; width: 100%; height: 100%; }
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff; border: 3px solid var(--border); box-shadow: var(--shadow); padding: 10px 18px; border-radius: 12px; font-size: 12px; font-weight: 800; display: none; z-index: 2000; text-transform: uppercase; }
         .toast.error { background: var(--coral); color: #fff; }
         .toast.success { background: var(--green); color: var(--text); }
-
         @media (min-width: 860px) {
             .container { max-width: 880px; }
-            .desktop-content-grid {
-                display: grid;
-                grid-template-columns: 290px 1fr;
-                gap: 24px;
-                align-items: start;
-            }
+            .desktop-content-grid { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; }
             .desktop-sidebar { position: sticky; top: 20px; }
             .stats-wrapper { flex-direction: column; }
             .overall-card { flex: none; width: 100%; }
@@ -965,11 +150,8 @@
     </style>
 </head>
 <body>
-
     <div id="toast" class="toast">Message here</div>
-
     <div class="container" id="mainApp">
-        <!-- HEADER -->
         <header class="header">
             <div class="logo-container">
                 <img src="logo.jpg" alt="Logo" class="logo-img" onerror="this.style.display='none'">
@@ -988,7 +170,7 @@
                 <button class="btn btn-sync-action" onclick="openSyncModal()">
                     <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Sync
                 </button>
-                <button class="btn" id="installAppBtn" onclick="installPWA()" style="display:none; background: var(--cyan);">
+                <button class="btn" id="installAppBtn" onclick="installPWA()" style="background: var(--cyan);">
                     <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> App
                 </button>
                 <button class="btn btn-logout" id="logoutBtn" onclick="handleLogout()" style="display:none;" title="Logout">
@@ -997,36 +179,19 @@
             </div>
         </header>
 
-        <!-- MAIN LAYOUT -->
         <main class="desktop-content-grid">
             <aside class="desktop-sidebar">
                 <div class="stats-wrapper">
                     <div class="overall-card">
-                        <div class="overall-info">
-                            <h3>THEORY</h3>
-                            <h2 id="theoryStatusText">--</h2>
-                        </div>
+                        <div class="overall-info"><h3>THEORY</h3><h2 id="theoryStatusText">--</h2></div>
                         <div class="overall-ring" id="theoryRing">0.00%</div>
                     </div>
                     <div class="overall-card">
-                        <div class="overall-info">
-                            <h3>PRACTICAL</h3>
-                            <h2 id="pracStatusText">--</h2>
-                        </div>
+                        <div class="overall-info"><h3>PRACTICAL</h3><h2 id="pracStatusText">--</h2></div>
                         <div class="overall-ring" id="pracRing">0.00%</div>
                     </div>
                 </div>
-
-                <input 
-                    type="text" 
-                    class="search-box" 
-                    id="searchInput" 
-                    placeholder="Search modules or dates... (Press '/')" 
-                    autocomplete="one-time-code" 
-                    autocorrect="off" 
-                    autocapitalize="off"
-                    spellcheck="false" 
-                    onkeyup="handleSearchFilter()">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search modules or dates... (Press '/')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" onkeyup="handleSearchFilter()">
             </aside>
 
             <section class="desktop-main">
@@ -1035,13 +200,9 @@
                     <div class="view-tabs">
                         <div class="tab-slider" id="tabSlider"></div>
                         <button class="tab-btn active" id="tabModules" onclick="switchView('modules')">Modules</button>
-                        <button class="tab-btn" id="tabItinerary" onclick="switchView('itinerary')">
-                            Daily Log
-                            <span class="red-alert-pill" id="redAlertBadge" style="display:none;">0</span>
-                        </button>
+                        <button class="tab-btn" id="tabItinerary" onclick="switchView('itinerary')">Daily Log <span class="red-alert-pill" id="redAlertBadge" style="display:none;">0</span></button>
                     </div>
                 </div>
-
                 <div class="subject-list" id="subjectList" style="margin-top: 4px;"></div>
                 <div class="subject-list" id="itineraryList" style="margin-top: 4px; display: none;"></div>
             </section>
@@ -1059,24 +220,18 @@
     <!-- MODAL: CAMPUS PULSE -->
     <div class="modal" id="iceModal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3>CAMPUS PULSE</h3>
-                <div class="timer-text" id="chatTimer">05:00</div>
-            </div>
+            <div class="modal-header"><h3>CAMPUS PULSE</h3><div class="timer-text" id="chatTimer">05:00</div></div>
             <div class="chat-box" id="chatBox"></div>
-            
             <div class="chat-input-bar">
                 <input type="text" class="chat-text-input" id="chatInput" placeholder="Type a message..." onkeydown="handleChatEnter(event)" disabled>
                 <button class="chat-send-btn" id="sendMsgBtn" onclick="sendMsg()" disabled>
                     <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </button>
             </div>
-
             <div class="modal-footer">
                 <button class="btn btn-chat-exit" onclick="closeIcebreaker()">Exit</button>
                 <button class="btn-reveal-prime" id="revealBtn" style="display: none;" onclick="revealIdentity()">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    Reveal ID
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Reveal ID
                 </button>
             </div>
         </div>
@@ -1098,15 +253,9 @@
     <!-- MODAL: SYSTEM SYNC & FLAPPY GAME -->
     <div class="modal" id="syncModal">
         <div class="modal-content" id="syncModalContent">
-            <div class="modal-header">
-                <h3>SYSTEM SYNC</h3>
-                <button class="btn btn-close" style="padding: 4px 8px;" onclick="closeSyncModal()">✕</button>
-            </div>
-
+            <div class="modal-header"><h3>SYSTEM SYNC</h3><button class="btn btn-close" style="padding: 4px 8px;" onclick="closeSyncModal()">✕</button></div>
             <div id="authForm" style="display: flex; flex-direction: column; gap: 14px;">
-                <div class="sync-instruction">
-                    Enter your college MIS login ID and password to pull verified attendance & daily lecture log.
-                </div>
+                <div class="sync-instruction">Enter your college MIS login ID and password to pull verified attendance & daily lecture log.</div>
                 <input type="text" class="modal-input" id="collegeId" placeholder="College ID (e.g. 126nixay12006)">
                 <input type="password" class="modal-input" id="collegePass" placeholder="Password" onkeydown="if(event.key==='Enter') runLiveSync()">
                 <div class="modal-footer">
@@ -1114,12 +263,8 @@
                     <button class="btn" style="background: var(--green);" onclick="runLiveSync()">Sync Data</button>
                 </div>
             </div>
-            
             <div class="game-container" id="gameContainer">
-                <div class="game-header">
-                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase;">Syncing Data...</span>
-                    <span class="game-score-badge" id="flappyScore">00</span>
-                </div>
+                <div class="game-header"><span style="font-size: 12px; font-weight: 800; text-transform: uppercase;">Syncing Data...</span><span class="game-score-badge" id="flappyScore">00</span></div>
                 <div id="canvasWrapper"><canvas id="flappyCanvas"></canvas></div>
                 <p style="font-size: 11px; font-weight: 800; text-align: center;">TAP SCREEN OR PRESS SPACEBAR</p>
             </div>
@@ -1158,70 +303,42 @@
         };
 
         const db = getDatabase(initializeApp(firebaseConfig));
-        let currentRoom = null;
-        let isSending = false;
-        let userId = "user_" + Math.random().toString(36).substr(2, 9);
-        let timerInterval = null, timeLeft = 300;
-        let roomInfoRef = null, msgRefQuery = null, userWaitRef = null;
-        let revealedCount = 0, autoDisconnectTimeout = null;
-        let partnerJoined = false;
-
+        let currentRoom = null, isSending = false, userId = "user_" + Math.random().toString(36).substr(2, 9);
+        let timerInterval = null, timeLeft = 300, roomInfoRef = null, msgRefQuery = null, userWaitRef = null;
+        let revealedCount = 0, autoDisconnectTimeout = null, partnerJoined = false;
         const escapeHTML = str => String(str).replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t]));
 
         window.openIcebreaker = async function() {
-            cleanupSession();
-            revealedCount = 0;
-            partnerJoined = false;
-            
+            cleanupSession(); revealedCount = 0; partnerJoined = false;
             const chatBox = document.getElementById('chatBox');
             chatBox.innerHTML = '<p style="text-align:center; font-size:12px; font-weight:700; color:var(--muted); margin-top:30px;">Finding random student on radar...</p>';
-            
             document.getElementById('revealBtn').style.display = 'none';
             document.getElementById('chatTimer').innerText = "05:00";
             document.getElementById('chatInput').disabled = true;
             document.getElementById('sendMsgBtn').disabled = true;
             document.getElementById('iceModal').style.display = 'flex';
-
-            const waitingPoolRef = ref(db, 'waiting');
-
             try {
-                const snapshot = await get(waitingPoolRef);
+                const snapshot = await get(ref(db, 'waiting'));
                 const waitingUsers = snapshot.val();
                 let matchedPartnerId = null;
-
                 if (waitingUsers) {
                     for (let pid in waitingUsers) {
-                        if (pid !== userId && waitingUsers[pid] && !waitingUsers[pid].matchedRoom) {
-                            matchedPartnerId = pid;
-                            break;
-                        }
+                        if (pid !== userId && waitingUsers[pid] && !waitingUsers[pid].matchedRoom) { matchedPartnerId = pid; break; }
                     }
                 }
-
                 if (matchedPartnerId) {
                     currentRoom = matchedPartnerId + "_" + userId;
-                    
                     await set(ref(db, 'waiting/' + matchedPartnerId + '/matchedRoom'), currentRoom);
                     await remove(ref(db, 'waiting/' + userId));
-
-                    await set(ref(db, 'rooms/' + currentRoom + '/info'), { 
-                        status: "active", 
-                        users: [matchedPartnerId, userId] 
-                    });
-
+                    await set(ref(db, 'rooms/' + currentRoom + '/info'), { status: "active", users: [matchedPartnerId, userId] });
                     startChatRoom(currentRoom);
                 } else {
                     userWaitRef = ref(db, 'waiting/' + userId);
                     await set(userWaitRef, { timestamp: Date.now(), matchedRoom: false });
                     onDisconnect(userWaitRef).remove();
-
                     onValue(userWaitRef, (snap) => {
                         const data = snap.val();
-                        if (data && data.matchedRoom && !currentRoom) {
-                            currentRoom = data.matchedRoom;
-                            remove(userWaitRef);
-                            startChatRoom(currentRoom);
-                        }
+                        if (data && data.matchedRoom && !currentRoom) { currentRoom = data.matchedRoom; remove(userWaitRef); startChatRoom(currentRoom); }
                     });
                 }
             } catch (err) {
@@ -1230,222 +347,127 @@
         };
 
         function startChatRoom(roomId) {
-            if (userWaitRef) {
-                off(userWaitRef);
-                userWaitRef = null;
-            }
-
+            if (userWaitRef) { off(userWaitRef); userWaitRef = null; }
             const chatBox = document.getElementById('chatBox');
             chatBox.innerHTML = '<p style="text-align:center; font-size:12px; color:var(--text); background:var(--green); border:2px solid var(--border); border-radius:8px; padding:6px; box-shadow:var(--shadow-sm); font-weight:800;">Connected. Say hi.</p>';
-            
-            const chatInput = document.getElementById('chatInput');
-            const sendBtn = document.getElementById('sendMsgBtn');
-            chatInput.disabled = false;
-            sendBtn.disabled = false;
-            chatInput.value = '';
+            const chatInput = document.getElementById('chatInput'), sendBtn = document.getElementById('sendMsgBtn');
+            chatInput.disabled = false; sendBtn.disabled = false; chatInput.value = '';
             setTimeout(() => chatInput.focus(), 150);
-
             onDisconnect(ref(db, 'rooms/' + roomId + '/info/status')).set('disconnected');
 
             roomInfoRef = ref(db, 'rooms/' + roomId + '/info');
             onValue(roomInfoRef, (snapshot) => {
                 const info = snapshot.val();
-                if (info && info.status === 'active') {
-                    partnerJoined = true;
-                    return;
-                }
+                if (info && info.status === 'active') { partnerJoined = true; return; }
                 if (partnerJoined && (!info || info.status === 'disconnected')) {
-                    partnerJoined = false;
-                    addSysMsg("Partner disconnected.");
-                    chatInput.disabled = true;
-                    sendBtn.disabled = true;
-                    clearInterval(timerInterval);
+                    partnerJoined = false; addSysMsg("Partner disconnected."); chatInput.disabled = true; sendBtn.disabled = true; clearInterval(timerInterval);
                 }
             });
 
             msgRefQuery = ref(db, 'rooms/' + roomId + '/messages');
             onChildAdded(msgRefQuery, (data) => {
-                const msg = data.val();
-                if (!msg) return;
-                
+                const msg = data.val(); if (!msg) return;
                 const isMe = msg.sender === userId;
-                const html = `
-                    <div class="msg-wrapper ${isMe ? "me" : "stranger"}">
-                        <div class="msg">${escapeHTML(msg.text || "")}</div>
-                        <div class="msg-time">${escapeHTML(msg.time || "")}</div>
-                    </div>`;
-                chatBox.insertAdjacentHTML('beforeend', html);
-                chatBox.scrollTop = chatBox.scrollHeight; 
-
+                chatBox.insertAdjacentHTML('beforeend', `<div class="msg-wrapper ${isMe ? "me" : "stranger"}"><div class="msg">${escapeHTML(msg.text || "")}</div><div class="msg-time">${escapeHTML(msg.time || "")}</div></div>`);
+                chatBox.scrollTop = chatBox.scrollHeight;
                 if (msg.text && msg.text.includes("Identity Revealed:")) {
                     revealedCount++;
                     if (revealedCount >= 2) {
                         addSysMsg("Both identities revealed. Closing in 10s...");
-                        autoDisconnectTimeout = setTimeout(() => {
-                            closeIcebreaker();
-                            showToast("Chat completed and room closed");
-                        }, 10000);
+                        autoDisconnectTimeout = setTimeout(() => { closeIcebreaker(); showToast("Chat completed and room closed"); }, 10000);
                     }
                 }
             });
 
-            timeLeft = 300;
-            clearInterval(timerInterval);
+            timeLeft = 300; clearInterval(timerInterval);
             timerInterval = setInterval(() => {
                 timeLeft--;
-                const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
-                const s = (timeLeft % 60).toString().padStart(2, '0');
+                const m = Math.floor(timeLeft / 60).toString().padStart(2, '0'), s = (timeLeft % 60).toString().padStart(2, '0');
                 document.getElementById('chatTimer').innerText = `${m}:${s}`;
-                if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    document.getElementById('revealBtn').style.display = 'inline-flex';
-                    addSysMsg("Time up. You can now reveal ID.");
-                }
+                if (timeLeft <= 0) { clearInterval(timerInterval); document.getElementById('revealBtn').style.display = 'inline-flex'; addSysMsg("Time up. You can now reveal ID."); }
             }, 1000);
         }
 
         window.sendMsg = function() {
-            const input = document.getElementById('chatInput');
-            const txt = input.value.trim();
+            const input = document.getElementById('chatInput'), txt = input.value.trim();
             if (!txt || !currentRoom || input.disabled || isSending) return;
-            
-            isSending = true; 
-            input.value = ''; 
+            isSending = true; input.value = '';
             const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
-            
-            push(ref(db, 'rooms/' + currentRoom + '/messages'), { 
-                sender: userId, 
-                text: txt, 
-                time: timeString 
-            }).then(() => {
-                setTimeout(() => { isSending = false; }, 300);
-            }).catch(() => {
-                isSending = false;
-            });
-
+            push(ref(db, 'rooms/' + currentRoom + '/messages'), { sender: userId, text: txt, time: timeString })
+                .then(() => setTimeout(() => { isSending = false; }, 300)).catch(() => { isSending = false; });
             input.focus();
         };
-
-        window.handleChatEnter = function(e) { 
-            if (e.key === 'Enter') { 
-                e.preventDefault(); 
-                e.stopPropagation();
-                sendMsg(); 
-            } 
-        };
-
+        window.handleChatEnter = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); sendMsg(); } };
         function cleanupSession() {
-            clearInterval(timerInterval);
-            clearTimeout(autoDisconnectTimeout);
+            clearInterval(timerInterval); clearTimeout(autoDisconnectTimeout);
             if (userWaitRef) { off(userWaitRef); userWaitRef = null; }
             if (roomInfoRef) { off(roomInfoRef); roomInfoRef = null; }
             if (msgRefQuery) { off(msgRefQuery); msgRefQuery = null; }
-            partnerJoined = false;
-            isSending = false;
+            partnerJoined = false; isSending = false;
         }
-
         window.closeIcebreaker = function() {
-            document.getElementById('iceModal').style.display = 'none';
-            cleanupSession();
-            if (currentRoom) {
-                set(ref(db, 'rooms/' + currentRoom + '/info/status'), 'disconnected');
-                remove(ref(db, 'rooms/' + currentRoom)); 
-                currentRoom = null;
-            }
+            document.getElementById('iceModal').style.display = 'none'; cleanupSession();
+            if (currentRoom) { set(ref(db, 'rooms/' + currentRoom + '/info/status'), 'disconnected'); remove(ref(db, 'rooms/' + currentRoom)); currentRoom = null; }
             remove(ref(db, 'waiting/' + userId));
         };
-
         window.addSysMsg = function(text) {
-            const chatBox = document.getElementById('chatBox');
-            const isTimeUp = text.toLowerCase().includes("time up");
-            const bg = isTimeUp ? "var(--cyan-light)" : "var(--yellow)";
+            const chatBox = document.getElementById('chatBox'), bg = text.toLowerCase().includes("time up") ? "var(--cyan-light)" : "var(--yellow)";
             chatBox.insertAdjacentHTML('beforeend', `<p style="text-align:center; font-size:11px; font-weight:800; margin: 8px 0; background: ${bg}; border:2px solid var(--border); padding: 5px; border-radius: 6px; box-shadow:var(--shadow-sm);">${escapeHTML(text)}</p>`);
             chatBox.scrollTop = chatBox.scrollHeight;
         };
-
         window.revealIdentity = function() {
             const savedId = localStorage.getItem('eimi_college_id');
             if (savedId && savedId.trim()) {
-                const extracted = savedId.replace(/[^a-zA-Z]/g, ''); 
+                const extracted = savedId.replace(/[^a-zA-Z]/g, '');
                 executeReveal(extracted ? (extracted.charAt(0).toUpperCase() + extracted.slice(1).toLowerCase()) : savedId);
             } else {
                 document.getElementById('namePromptModal').style.display = 'flex';
                 setTimeout(() => document.getElementById('customNameInput').focus(), 100);
             }
         };
-
         window.closeNamePromptModal = () => document.getElementById('namePromptModal').style.display = 'none';
         window.submitCustomName = function() {
-            const input = document.getElementById('customNameInput');
-            const val = input.value.trim();
-            if (!val) return;
-            closeNamePromptModal();
-            input.value = '';
-            executeReveal(val);
+            const input = document.getElementById('customNameInput'), val = input.value.trim();
+            if (!val) return; closeNamePromptModal(); input.value = ''; executeReveal(val);
         };
         window.handleNameEnter = e => { if (e.key === 'Enter') { e.preventDefault(); submitCustomName(); } };
-
         function executeReveal(name) {
             document.getElementById('revealBtn').style.display = 'none';
             if (currentRoom) {
                 const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
-                push(ref(db, 'rooms/' + currentRoom + '/messages'), { 
-                    sender: userId, 
-                    text: `Identity Revealed: [ ${name} ]`, 
-                    time: timeString 
-                });
+                push(ref(db, 'rooms/' + currentRoom + '/messages'), { sender: userId, text: `Identity Revealed: [ ${name} ]`, time: timeString });
             }
         }
     </script>
 
     <!-- CORE LOGIC & FLAPPY GAME -->
     <script>
-        let currentSubjects = [];
-        let currentItinerary = [];
-        let hasSyncedOnce = false;
-        let activeTab = 'modules';
+        let currentSubjects = [], currentItinerary = [], hasSyncedOnce = false, activeTab = 'modules';
         const API_URL = "https://attendpro-web-2.onrender.com/sync";
 
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
-            toast.innerText = message;
-            toast.className = `toast ${type}`;
-            toast.style.display = 'block';
+            toast.innerText = message; toast.className = `toast ${type}`; toast.style.display = 'block';
             setTimeout(() => { toast.style.display = 'none'; }, 4500);
         }
 
         function updateGreeting() {
-            const savedId = localStorage.getItem('eimi_college_id');
-            const greeting = document.getElementById('userGreeting');
-            const logout = document.getElementById('logoutBtn');
+            const savedId = localStorage.getItem('eimi_college_id'), greeting = document.getElementById('userGreeting'), logout = document.getElementById('logoutBtn');
             if (savedId && savedId.trim()) {
-                const extracted = savedId.replace(/[^a-zA-Z]/g, ''); 
+                const extracted = savedId.replace(/[^a-zA-Z]/g, '');
                 const name = extracted ? (extracted.charAt(0).toUpperCase() + extracted.slice(1).toLowerCase()) : savedId;
-                greeting.innerHTML = `<span class="live-dot"></span> Welcome, ${name}`;
-                logout.style.display = 'inline-flex';
+                greeting.innerHTML = `<span class="live-dot"></span> Welcome, ${name}`; logout.style.display = 'inline-flex';
             } else {
-                greeting.innerHTML = `<span class="live-dot"></span> Campus Hub`;
-                logout.style.display = 'none';
+                greeting.innerHTML = `<span class="live-dot"></span> Campus Hub`; logout.style.display = 'none';
             }
         }
 
         function handleLogout() {
-            localStorage.removeItem('eimi_college_id');
-            localStorage.removeItem('user_attendance');
-            localStorage.removeItem('user_itinerary');
-            localStorage.removeItem('user_synced_once');
-            currentSubjects = [];
-            currentItinerary = [];
-            hasSyncedOnce = false;
-            document.getElementById('collegeId').value = '';
-            document.getElementById('collegePass').value = '';
-            document.getElementById('searchInput').value = '';
-            updateOverallStats([]);
-            renderSubjects([]);
-            renderItinerary([]);
-            updateRedBadgeCount([]);
-            updateGreeting();
-            updateTabSlider(activeTab);
+            localStorage.removeItem('eimi_college_id'); localStorage.removeItem('user_attendance');
+            localStorage.removeItem('user_itinerary'); localStorage.removeItem('user_synced_once');
+            currentSubjects = []; currentItinerary = []; hasSyncedOnce = false;
+            document.getElementById('collegeId').value = ''; document.getElementById('collegePass').value = ''; document.getElementById('searchInput').value = '';
+            updateOverallStats([]); renderSubjects([]); renderItinerary([]); updateRedBadgeCount([]); updateGreeting(); updateTabSlider(activeTab);
             showToast("Logged out successfully", "error");
         }
 
@@ -1453,7 +475,6 @@
             const slider = document.getElementById('tabSlider');
             const activeBtn = tab === 'modules' ? document.getElementById('tabModules') : document.getElementById('tabItinerary');
             if (!slider || !activeBtn) return;
-
             slider.style.width = activeBtn.offsetWidth + 'px';
             slider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
             slider.style.background = tab === 'modules' ? 'var(--green)' : 'var(--cyan)';
@@ -1461,199 +482,103 @@
 
         function switchView(tab) {
             activeTab = tab;
-            const subList = document.getElementById('subjectList');
-            const itinList = document.getElementById('itineraryList');
-            const btnMod = document.getElementById('tabModules');
-            const btnItin = document.getElementById('tabItinerary');
-            const title = document.getElementById('sectionTitleText');
-
+            const subList = document.getElementById('subjectList'), itinList = document.getElementById('itineraryList');
+            const btnMod = document.getElementById('tabModules'), btnItin = document.getElementById('tabItinerary'), title = document.getElementById('sectionTitleText');
             if (tab === 'modules') {
-                subList.style.display = 'flex';
-                itinList.style.display = 'none';
-                btnMod.classList.add('active');
-                btnItin.classList.remove('active');
-                title.innerText = 'YOUR ATTENDANCE';
+                subList.style.display = 'flex'; itinList.style.display = 'none';
+                btnMod.classList.add('active'); btnItin.classList.remove('active'); title.innerText = 'YOUR ATTENDANCE';
             } else {
-                subList.style.display = 'none';
-                itinList.style.display = 'flex';
-                btnMod.classList.remove('active');
-                btnItin.classList.add('active');
-                title.innerText = 'DAILY LECTURE LOG';
+                subList.style.display = 'none'; itinList.style.display = 'flex';
+                btnMod.classList.remove('active'); btnItin.classList.add('active'); title.innerText = 'DAILY LECTURE LOG';
             }
-            updateTabSlider(tab);
-            handleSearchFilter();
+            updateTabSlider(tab); handleSearchFilter();
         }
 
         function updateRedBadgeCount(itineraryData) {
             const badge = document.getElementById('redAlertBadge');
-            if (!itineraryData || itineraryData.length === 0) {
-                badge.style.display = 'none';
-                updateTabSlider(activeTab);
-                return;
-            }
+            if (!itineraryData || itineraryData.length === 0) { badge.style.display = 'none'; updateTabSlider(activeTab); return; }
             let redCount = 0;
-            itineraryData.forEach(day => {
-                (day.slots || []).forEach(s => {
-                    if (s.is_red) redCount++;
-                });
-            });
-            if (redCount > 0) {
-                badge.innerText = redCount;
-                badge.style.display = 'inline-block';
-            } else {
-                badge.style.display = 'none';
-            }
+            itineraryData.forEach(day => (day.slots || []).forEach(s => { if (s.is_red) redCount++; }));
+            if (redCount > 0) { badge.innerText = redCount; badge.style.display = 'inline-block'; } else { badge.style.display = 'none'; }
             updateTabSlider(activeTab);
         }
 
         /* FLAPPY GAME ENGINE */
         let canvas, ctx, dotY, dotVelocity, pipes = [], score = 0, flappyLoopId = null, isGameOver = false, isStarted = false, resizeObserver = null;
         const GAP = 90, SPACING = 190;
-
         function resizeGameCanvas() {
             if (!canvas) return;
             const wrapper = document.getElementById('canvasWrapper');
             if (wrapper && wrapper.clientWidth > 0) {
-                canvas.width = wrapper.clientWidth;
-                canvas.height = wrapper.clientHeight;
+                canvas.width = wrapper.clientWidth; canvas.height = wrapper.clientHeight;
                 if (dotY > canvas.height) dotY = canvas.height / 2;
-                if (!isStarted && !isGameOver) renderWaiting();
-                else if (isGameOver) renderGameOver();
+                if (!isStarted && !isGameOver) renderWaiting(); else if (isGameOver) renderGameOver();
             }
         }
-
         function initFlappyDot() {
-            canvas = document.getElementById('flappyCanvas');
-            if (!canvas) return;
-
+            canvas = document.getElementById('flappyCanvas'); if (!canvas) return;
             const wrapper = document.getElementById('canvasWrapper');
             if (resizeObserver) resizeObserver.disconnect();
             resizeObserver = new ResizeObserver(() => resizeGameCanvas());
             if (wrapper) resizeObserver.observe(wrapper);
-
             setTimeout(() => {
-                resizeGameCanvas();
-                ctx = canvas.getContext('2d');
-                dotY = canvas.height / 2;
-                dotVelocity = score = 0;
-                pipes = [];
-                isGameOver = isStarted = false;
-                document.getElementById('flappyScore').innerText = "00";
-                renderWaiting();
+                resizeGameCanvas(); ctx = canvas.getContext('2d'); dotY = canvas.height / 2; dotVelocity = score = 0;
+                pipes = []; isGameOver = isStarted = false; document.getElementById('flappyScore').innerText = "00"; renderWaiting();
             }, 60);
-
-            document.getElementById('gameContainer').onpointerdown = e => {
-                if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
-                    e.preventDefault();
-                    flapJump();
-                }
-            };
+            document.getElementById('gameContainer').onpointerdown = e => { if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') { e.preventDefault(); flapJump(); } };
             if (flappyLoopId) cancelAnimationFrame(flappyLoopId);
         }
-
         function renderWaiting() {
             if (!ctx) return;
-            ctx.fillStyle = '#FFFDF9';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.beginPath();
-            ctx.arc(60, canvas.height / 2, 8, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFE54C';
-            ctx.fill();
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#0c0c0e';
-            ctx.stroke();
-            ctx.fillStyle = '#0c0c0e';
-            ctx.font = '800 13px "Space Grotesk"';
-            ctx.textAlign = 'center';
-            ctx.fillText('TAP TO PLAY', canvas.width / 2, canvas.height / 2 + 5);
+            ctx.fillStyle = '#FFFDF9'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath(); ctx.arc(60, canvas.height / 2, 8, 0, Math.PI * 2); ctx.fillStyle = '#FFE54C'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#0c0c0e'; ctx.stroke();
+            ctx.fillStyle = '#0c0c0e'; ctx.font = '800 13px "Space Grotesk"'; ctx.textAlign = 'center'; ctx.fillText('TAP TO PLAY', canvas.width / 2, canvas.height / 2 + 5);
         }
-
         function renderGameOver() {
-            ctx.fillStyle = 'rgba(255, 253, 249, 0.9)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#FF6666';
-            ctx.font = '800 16px "Space Grotesk"';
-            ctx.textAlign = 'center';
-            ctx.fillText('CRASHED', canvas.width / 2, canvas.height / 2 - 8);
-            ctx.fillStyle = '#0c0c0e';
-            ctx.font = '700 12px "Space Grotesk"';
-            ctx.fillText('Tap to retry', canvas.width / 2, canvas.height / 2 + 16);
+            ctx.fillStyle = 'rgba(255, 253, 249, 0.9)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#FF6666'; ctx.font = '800 16px "Space Grotesk"'; ctx.textAlign = 'center'; ctx.fillText('CRASHED', canvas.width / 2, canvas.height / 2 - 8);
+            ctx.fillStyle = '#0c0c0e'; ctx.font = '700 12px "Space Grotesk"'; ctx.fillText('Tap to retry', canvas.width / 2, canvas.height / 2 + 16);
         }
-
         function flapJump() {
             if (isGameOver) { initFlappyDot(); return; }
-            if (!isStarted) { 
-                isStarted = true; 
-                dotVelocity = -3.4; 
-                pipes = [];
+            if (!isStarted) {
+                isStarted = true; dotVelocity = -3.4; pipes = [];
                 for (let px = 300; px <= canvas.width + SPACING; px += SPACING) {
                     const topH = Math.floor(Math.random() * (canvas.height - GAP - 50)) + 25;
                     pipes.push({ x: px, top: topH, bottom: canvas.height - (topH + GAP), passed: false });
                 }
-                runLoop(); 
-                return; 
+                runLoop(); return;
             }
-            dotVelocity = -3.4; 
+            dotVelocity = -3.4;
         }
-
         function runLoop() {
             if (!isStarted || isGameOver) return;
-            dotVelocity = Math.min(dotVelocity + 0.17, 4.0);
-            dotY += dotVelocity;
-
+            dotVelocity = Math.min(dotVelocity + 0.17, 4.0); dotY += dotVelocity;
             if (pipes.length === 0 || pipes[pipes.length - 1].x < canvas.width - SPACING) {
                 const topH = Math.floor(Math.random() * (canvas.height - GAP - 50)) + 25;
                 pipes.push({ x: canvas.width, top: topH, bottom: canvas.height - (topH + GAP), passed: false });
             }
-
-            ctx.fillStyle = '#FFFDF9';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
+            ctx.fillStyle = '#FFFDF9'; ctx.fillRect(0, 0, canvas.width, canvas.height);
             const pipeWidth = 24;
             pipes.forEach(p => {
-                p.x -= 1.3; 
-                ctx.fillStyle = '#9EEB68';
-                ctx.fillRect(p.x, 0, pipeWidth, p.top);
-                ctx.fillRect(p.x, canvas.height - p.bottom, pipeWidth, p.bottom);
-                ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#0c0c0e';
-                ctx.strokeRect(p.x, 0, pipeWidth, p.top);
-                ctx.strokeRect(p.x, canvas.height - p.bottom, pipeWidth, p.bottom);
-
-                if (68 > p.x && 52 < p.x + pipeWidth) {
-                    if (dotY - 8 < p.top || dotY + 8 > canvas.height - p.bottom) isGameOver = true;
-                }
-                if (!p.passed && p.x + pipeWidth < 52) {
-                    p.passed = true;
-                    score++;
-                    document.getElementById('flappyScore').innerText = score < 10 ? `0${score}` : score;
-                }
+                p.x -= 1.3; ctx.fillStyle = '#9EEB68'; ctx.fillRect(p.x, 0, pipeWidth, p.top); ctx.fillRect(p.x, canvas.height - p.bottom, pipeWidth, p.bottom);
+                ctx.lineWidth = 2.5; ctx.strokeStyle = '#0c0c0e'; ctx.strokeRect(p.x, 0, pipeWidth, p.top); ctx.strokeRect(p.x, canvas.height - p.bottom, pipeWidth, p.bottom);
+                if (68 > p.x && 52 < p.x + pipeWidth && (dotY - 8 < p.top || dotY + 8 > canvas.height - p.bottom)) isGameOver = true;
+                if (!p.passed && p.x + pipeWidth < 52) { p.passed = true; score++; document.getElementById('flappyScore').innerText = score < 10 ? `0${score}` : score; }
             });
-
             pipes = pipes.filter(p => p.x > -40);
             if (dotY + 8 >= canvas.height || dotY - 8 <= 0) isGameOver = true;
-
-            ctx.beginPath();
-            ctx.arc(60, dotY, 8, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFE54C';
-            ctx.fill();
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#0c0c0e';
-            ctx.stroke();
-
-            if (!isGameOver) flappyLoopId = requestAnimationFrame(runLoop);
-            else renderGameOver();
+            ctx.beginPath(); ctx.arc(60, dotY, 8, 0, Math.PI * 2); ctx.fillStyle = '#FFE54C'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#0c0c0e'; ctx.stroke();
+            if (!isGameOver) flappyLoopId = requestAnimationFrame(runLoop); else renderGameOver();
         }
 
         /* SHORTCUTS */
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { 
-                document.activeElement.blur(); 
-                closeAddModal(); closeSyncModal(); closeNamePromptModal();
-                if (typeof closeIcebreaker === 'function') closeIcebreaker(); 
+            if (e.key === 'Escape') {
+                document.activeElement.blur(); closeAddModal(); closeSyncModal(); closeNamePromptModal();
+                if (typeof closeIcebreaker === 'function') closeIcebreaker();
             } else if (e.code === 'Space' && document.getElementById('gameContainer').style.display === 'flex') {
-                e.preventDefault();
-                flapJump();
+                e.preventDefault(); flapJump();
             } else if (document.activeElement.tagName !== 'INPUT') {
                 const k = e.key.toLowerCase();
                 if (k === 's') { e.preventDefault(); openSyncModal(); setTimeout(() => document.getElementById('collegeId').focus(), 100); }
@@ -1668,345 +593,151 @@
         function calculateStatus(present, total) {
             if (total === 0) return { pct: 0, status: "Pending", isRisk: false };
             const pct = Math.round((present / total) * 100);
-            if (pct >= 75) { 
-                const safeBunks = Math.floor((present - (0.75 * total)) / 0.75); 
-                return { pct, status: `Safe [${safeBunks} bunks left]`, isRisk: false }; 
-            }
-            const needed = Math.ceil(((0.75 * total) - present) / 0.25); 
-            return { pct, status: `Warning [Need ${needed} classes]`, isRisk: true }; 
+            if (pct >= 75) { const safeBunks = Math.floor((present - (0.75 * total)) / 0.75); return { pct, status: `Safe [${safeBunks} bunks left]`, isRisk: false }; }
+            const needed = Math.ceil(((0.75 * total) - present) / 0.25); return { pct, status: `Warning [Need ${needed} classes]`, isRisk: true };
         }
-        
+
         function updateOverallStats(data) {
             const setRing = (id, pct, isSafe) => {
-                const ring = document.getElementById(id + 'Ring'); 
-                const text = document.getElementById(id + 'StatusText');
-                ring.innerText = pct.toFixed(2) + '%'; 
-                text.innerText = isSafe ? '● SECURE' : '▲ AT RISK';
-                
-                ring.style.background = isSafe ? '#DCFCE7' : '#FEE2E2';
-                ring.style.color = isSafe ? '#15803d' : '#b91c1c';
-
-                text.style.background = isSafe ? '#DCFCE7' : '#FEE2E2';
-                text.style.color = isSafe ? '#15803d' : '#b91c1c';
+                const ring = document.getElementById(id + 'Ring'), text = document.getElementById(id + 'StatusText');
+                ring.innerText = pct.toFixed(2) + '%'; text.innerText = isSafe ? '● SECURE' : '▲ AT RISK';
+                ring.style.background = isSafe ? '#DCFCE7' : '#FEE2E2'; ring.style.color = isSafe ? '#15803d' : '#b91c1c';
+                text.style.background = isSafe ? '#DCFCE7' : '#FEE2E2'; text.style.color = isSafe ? '#15803d' : '#b91c1c';
             };
-
             if (!data || data.length === 0) {
                 ['theory', 'prac'].forEach(id => {
-                    const ring = document.getElementById(id + 'Ring');
-                    ring.innerText = '0.00%';
-                    ring.style.background = '#fff';
-                    ring.style.color = '#0c0c0e';
-                    const text = document.getElementById(id + 'StatusText');
-                    text.innerText = '--';
-                    text.style.background = '#f4f4f5';
-                    text.style.color = '#71717a';
+                    const ring = document.getElementById(id + 'Ring'), text = document.getElementById(id + 'StatusText');
+                    ring.innerText = '0.00%'; ring.style.background = '#fff'; ring.style.color = '#0c0c0e';
+                    text.innerText = '--'; text.style.background = '#f4f4f5'; text.style.color = '#71717a';
                 });
                 return;
             }
-
             let tP = 0, tT = 0, pP = 0, pT = 0;
-            data.forEach(s => { 
-                if (s.name.includes("(Practical)")) { pP += s.present; pT += s.total; } 
-                else { tP += s.present; tT += s.total; } 
-            });
-
-            const tPct = tT === 0 ? 0 : (tP / tT) * 100;
-            setRing('theory', tPct, tPct >= 80);
-
-            const pPct = pT === 0 ? 0 : (pP / pT) * 100;
-            setRing('prac', pPct, pPct >= 80);
+            data.forEach(s => { if (s.name.includes("(Practical)")) { pP += s.present; pT += s.total; } else { tP += s.present; tT += s.total; } });
+            const tPct = tT === 0 ? 0 : (tP / tT) * 100; setRing('theory', tPct, tPct >= 80);
+            const pPct = pT === 0 ? 0 : (pP / pT) * 100; setRing('prac', pPct, pPct >= 80);
         }
 
         function renderEmptyStateCard(preSyncTitle, preSyncDesc, noDataDesc) {
             if (hasSyncedOnce) {
-                return `
-                    <div class="empty-module-card">
-                        <div class="empty-module-icon no-data">
-                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                        </div>
-                        <div>
-                            <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase; color: #b91c1c;">No Data Found</h4>
-                            <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">${noDataDesc}</p>
-                        </div>
-                        <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Re-Sync Portal
-                        </button>
-                    </div>`;
+                return `<div class="empty-module-card"><div class="empty-module-icon no-data"><svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div><div><h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase; color: #b91c1c;">No Data Found</h4><p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">${noDataDesc}</p></div><button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Re-Sync Portal</button></div>`;
             }
-            return `
-                <div class="empty-module-card">
-                    <div class="empty-module-icon">
-                        <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10M6 10h10"></path></svg>
-                    </div>
-                    <div>
-                        <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">${preSyncTitle}</h4>
-                        <p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">${preSyncDesc}</p>
-                    </div>
-                    <button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal
-                    </button>
-                </div>`;
+            return `<div class="empty-module-card"><div class="empty-module-icon"><svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10M6 10h10"></path></svg></div><div><h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">${preSyncTitle}</h4><p style="color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 4px;">${preSyncDesc}</p></div><button class="btn" style="background: var(--yellow); padding: 9px 18px;" onclick="openSyncModal()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg> Sync Portal</button></div>`;
         }
 
         function renderSubjects(data) {
-            const list = document.getElementById('subjectList'); 
-            list.innerHTML = '';
-            if (!data || data.length === 0) { 
-                list.innerHTML = renderEmptyStateCard(
-                    "No modules loaded",
-                    "Sync your portal to automatically load modules and daily logs.",
-                    "College portal par abhi koi subject attendance record uploaded nahi hai."
-                );
-                return; 
+            const list = document.getElementById('subjectList'); list.innerHTML = '';
+            if (!data || data.length === 0) {
+                list.innerHTML = renderEmptyStateCard("No modules loaded", "Sync your portal to automatically load modules and daily logs.", "College portal par abhi koi subject attendance record uploaded nahi hai.");
+                return;
             }
-            
             data.forEach((sub, index) => {
-                const isRisk = sub.pct < 75; 
-                const fillWidth = Math.min(100, sub.pct);
-                const barColor = isRisk ? 'var(--coral)' : 'var(--green)';
-                const statusClass = isRisk ? 'risk' : 'safe';
-
-                list.innerHTML += `
-                    <div class="subject-card">
-                        <div class="card-top">
-                            <div class="subject-info">
-                                <h4>${sub.name}</h4>
-                                <div style="font-size:11px; font-weight:700; color:var(--muted); margin:2px 0;">${sub.present} / ${sub.total} Classes</div>
-                                <div class="status-tag ${statusClass}">
-                                    <svg class="svg-icon" viewBox="0 0 24 24" style="width:12px; height:12px;">
-                                        ${isRisk ? '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>' : '<circle cx="12" cy="12" r="10"></circle><polyline points="16 12 12 8 8 12"></polyline><line x1="12" y1="16" x2="12" y2="8"></line>'}
-                                    </svg>
-                                    ${sub.status}
-                                </div>
-                            </div>
-                            <div class="percentage" style="background: ${isRisk ? '#FEE2E2' : '#DCFCE7'}; color: ${isRisk ? '#b91c1c' : '#15803d'}">${sub.pct}%</div>
-                        </div>
-                        <div class="progress-bg">
-                            <div class="progress-fill" style="width: ${fillWidth}%; background: ${barColor};"></div>
-                        </div>
-                        <div class="quick-actions">
-                            <button class="action-btn btn-present" onclick="quickMark(${index}, true)">
-                                <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> +1 Present
-                            </button>
-                            <button class="action-btn btn-bunk" onclick="quickMark(${index}, false)">
-                                <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> +1 Bunk
-                            </button>
-                        </div>
-                    </div>`;
+                const isRisk = sub.pct < 75, fillWidth = Math.min(100, sub.pct), barColor = isRisk ? 'var(--coral)' : 'var(--green)', statusClass = isRisk ? 'risk' : 'safe';
+                list.innerHTML += `<div class="subject-card"><div class="card-top"><div class="subject-info"><h4>${sub.name}</h4><div style="font-size:11px; font-weight:700; color:var(--muted); margin:2px 0;">${sub.present} / ${sub.total} Classes</div><div class="status-tag ${statusClass}"><svg class="svg-icon" viewBox="0 0 24 24" style="width:12px; height:12px;">${isRisk ? '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>' : '<circle cx="12" cy="12" r="10"></circle><polyline points="16 12 12 8 8 12"></polyline><line x1="12" y1="16" x2="12" y2="8"></line>'}</svg>${sub.status}</div></div><div class="percentage" style="background: ${isRisk ? '#FEE2E2' : '#DCFCE7'}; color: ${isRisk ? '#b91c1c' : '#15803d'}">${sub.pct}%</div></div><div class="progress-bg"><div class="progress-fill" style="width: ${fillWidth}%; background: ${barColor};"></div></div><div class="quick-actions"><button class="action-btn btn-present" onclick="quickMark(${index}, true)"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> +1 Present</button><button class="action-btn btn-bunk" onclick="quickMark(${index}, false)"><svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> +1 Bunk</button></div></div>`;
             });
         }
 
         function formatLectureLabel(rawText) {
             const parts = rawText.split(':').map(p => p.trim()).filter(Boolean);
-            if (parts.length >= 3) {
-                return `${parts[1]} (${parts[2]}) • ${parts[0]}`;
-            } else if (parts.length === 2) {
-                return `${parts[1]} • ${parts[0]}`;
-            }
+            if (parts.length >= 3) return `${parts[1]} (${parts[2]}) • ${parts[0]}`;
+            if (parts.length === 2) return `${parts[1]} • ${parts[0]}`;
             return rawText;
         }
 
         function renderItinerary(itineraryData) {
-            const list = document.getElementById('itineraryList');
-            list.innerHTML = '';
-
+            const list = document.getElementById('itineraryList'); list.innerHTML = '';
             if (!itineraryData || itineraryData.length === 0) {
-                list.innerHTML = renderEmptyStateCard(
-                    "No daily logs loaded",
-                    "Sync your portal to check slot-by-slot attendance & red highlights.",
-                    "College portal par abhi koi daily lecture log available nahi hai."
-                );
+                list.innerHTML = renderEmptyStateCard("No daily logs loaded", "Sync your portal to check slot-by-slot attendance & red highlights.", "College portal par abhi koi daily lecture log available nahi hai.");
                 return;
             }
-
-            const reversedDays = [...itineraryData].reverse();
-
-            reversedDays.forEach(day => {
-                const redSlots = day.slots.filter(s => s.is_red).length;
-                const hasRed = redSlots > 0;
-
-                const slotsHtml = day.slots.map(s => `
-                    <div class="slot-item ${s.is_red ? 'is-red' : ''}">
-                        <div class="slot-left">
-                            <span class="slot-num">S${s.slot}</span>
-                            <span class="slot-title" title="${s.text}">${formatLectureLabel(s.text)}</span>
-                        </div>
-                        <span class="slot-status-pill ${s.is_red ? 'unmarked' : 'marked'}">
-                            ${s.is_red ? '● RED / UNMARKED' : '✓ MARKED'}
-                        </span>
-                    </div>
-                `).join('');
-
-                list.innerHTML += `
-                    <div class="day-card ${hasRed ? 'has-red' : ''}">
-                        <div class="day-header">
-                            <span class="day-date">${day.date}</span>
-                            <span class="day-badge ${hasRed ? 'warn' : 'ok'}">
-                                ${hasRed ? `▲ ${redSlots} Red Alert` : `✓ All ${day.slots.length} Marked`}
-                            </span>
-                        </div>
-                        <div class="slot-grid">
-                            ${slotsHtml}
-                        </div>
-                    </div>
-                `;
+            [...itineraryData].reverse().forEach(day => {
+                const redSlots = day.slots.filter(s => s.is_red).length, hasRed = redSlots > 0;
+                const slotsHtml = day.slots.map(s => `<div class="slot-item ${s.is_red ? 'is-red' : ''}"><div class="slot-left"><span class="slot-num">S${s.slot}</span><span class="slot-title" title="${s.text}">${formatLectureLabel(s.text)}</span></div><span class="slot-status-pill ${s.is_red ? 'unmarked' : 'marked'}">${s.is_red ? '● RED / UNMARKED' : '✓ MARKED'}</span></div>`).join('');
+                list.innerHTML += `<div class="day-card ${hasRed ? 'has-red' : ''}"><div class="day-header"><span class="day-date">${day.date}</span><span class="day-badge ${hasRed ? 'warn' : 'ok'}">${hasRed ? `▲ ${redSlots} Red Alert` : `✓ All ${day.slots.length} Marked`}</span></div><div class="slot-grid">${slotsHtml}</div></div>`;
             });
         }
-        
-        function quickMark(index, isPresent) { 
-            currentSubjects[index].total += 1; 
-            if (isPresent) currentSubjects[index].present += 1; 
-            const info = calculateStatus(currentSubjects[index].present, currentSubjects[index].total); 
-            currentSubjects[index].pct = info.pct; 
-            currentSubjects[index].status = info.status; 
-            saveAndRefresh(); 
-        }
 
+        function quickMark(index, isPresent) {
+            currentSubjects[index].total += 1; if (isPresent) currentSubjects[index].present += 1;
+            const info = calculateStatus(currentSubjects[index].present, currentSubjects[index].total);
+            currentSubjects[index].pct = info.pct; currentSubjects[index].status = info.status; saveAndRefresh();
+        }
         function openAddModal() { document.getElementById('addModal').style.display = 'flex'; setTimeout(() => document.getElementById('newSubName').focus(), 100); }
         function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
-        
-        function openSyncModal() { 
-            const modal = document.getElementById('syncModal');
+        function openSyncModal() {
             document.getElementById('syncModalContent').classList.remove('game-mode-active');
-            modal.style.display = 'flex'; 
-            document.getElementById('authForm').style.display = 'flex'; 
-            document.getElementById('gameContainer').style.display = 'none'; 
-            setTimeout(() => document.getElementById('collegeId').focus(), 100); 
+            document.getElementById('syncModal').style.display = 'flex';
+            document.getElementById('authForm').style.display = 'flex'; document.getElementById('gameContainer').style.display = 'none';
+            setTimeout(() => document.getElementById('collegeId').focus(), 100);
+        }
+        function closeSyncModal() {
+            document.getElementById('syncModalContent').classList.remove('game-mode-active');
+            document.getElementById('syncModal').style.display = 'none';
+            if (resizeObserver) resizeObserver.disconnect(); if (flappyLoopId) cancelAnimationFrame(flappyLoopId);
+        }
+        function saveNewSubject() {
+            const name = document.getElementById('newSubName').value.trim(), present = parseInt(document.getElementById('newSubPresent').value) || 0, total = parseInt(document.getElementById('newSubTotal').value) || 0;
+            if (!name || total <= 0) return showToast("Enter valid details", "error");
+            const info = calculateStatus(present, total);
+            currentSubjects.push({ name, present, total, status: info.status, pct: info.pct });
+            closeAddModal(); saveAndRefresh(); showToast("Module added");
         }
 
-        function closeSyncModal() { 
-            document.getElementById('syncModalContent').classList.remove('game-mode-active');
-            document.getElementById('syncModal').style.display = 'none'; 
-            if (resizeObserver) resizeObserver.disconnect();
-            if (flappyLoopId) cancelAnimationFrame(flappyLoopId);
-        }
-        
-        function saveNewSubject() { 
-            const name = document.getElementById('newSubName').value.trim(); 
-            const present = parseInt(document.getElementById('newSubPresent').value) || 0; 
-            const total = parseInt(document.getElementById('newSubTotal').value) || 0; 
-            if (!name || total <= 0) return showToast("Enter valid details", "error"); 
-            const info = calculateStatus(present, total); 
-            currentSubjects.push({ name, present, total, status: info.status, pct: info.pct }); 
-            closeAddModal(); saveAndRefresh(); 
-            showToast("Module added");
-        }
-        
         async function runLiveSync() {
-            const user = document.getElementById('collegeId').value.trim(); 
-            const pass = document.getElementById('collegePass').value.trim(); 
-            if (!user || !pass) return showToast("Credentials required!", "error"); 
-            
-            document.getElementById('authForm').style.display = 'none'; 
+            const user = document.getElementById('collegeId').value.trim(), pass = document.getElementById('collegePass').value.trim();
+            if (!user || !pass) return showToast("Credentials required!", "error");
+            document.getElementById('authForm').style.display = 'none';
             document.getElementById('syncModalContent').classList.add('game-mode-active');
-            document.getElementById('gameContainer').style.display = 'flex'; 
+            document.getElementById('gameContainer').style.display = 'flex';
             initFlappyDot();
-            
             try {
-                const res = await fetch(`${API_URL}?user=${encodeURIComponent(user)}&passw=${encodeURIComponent(pass)}`); 
+                const res = await fetch(`${API_URL}?user=${encodeURIComponent(user)}&passw=${encodeURIComponent(pass)}`);
                 const result = await res.json();
                 if (result.success) {
-                    localStorage.setItem('eimi_college_id', user);
-                    updateGreeting(); 
-
+                    localStorage.setItem('eimi_college_id', user); updateGreeting();
                     let nameCount = {}, currentNameCount = {};
                     result.data.forEach(s => nameCount[s.name] = (nameCount[s.name] || 0) + 1);
                     currentSubjects = result.data.map(sub => {
-                        let finalName = sub.name; 
-                        if (nameCount[sub.name] > 1) { 
-                            currentNameCount[sub.name] = (currentNameCount[sub.name] || 0) + 1; 
-                            finalName += currentNameCount[sub.name] === 1 ? " (Theory)" : " (Practical)";
-                        }
+                        let finalName = sub.name;
+                        if (nameCount[sub.name] > 1) { currentNameCount[sub.name] = (currentNameCount[sub.name] || 0) + 1; finalName += currentNameCount[sub.name] === 1 ? " (Theory)" : " (Practical)"; }
                         return { ...sub, name: finalName, status: calculateStatus(sub.present, sub.total).status };
                     });
-
-                    currentItinerary = result.itinerary || [];
-                    hasSyncedOnce = true;
-
-                    saveAndRefresh(); 
-                    closeSyncModal(); 
-
-                    if (currentSubjects.length === 0 && currentItinerary.length === 0) {
-                        showToast("No Data Found on portal!", "error");
-                    } else if (currentSubjects.length === 0 && currentItinerary.length > 0) {
-                        showToast("Attendance: No Data Found | Daily Logs loaded!", "error");
-                    } else {
+                    currentItinerary = result.itinerary || []; hasSyncedOnce = true;
+                    saveAndRefresh(); closeSyncModal();
+                    if (currentSubjects.length === 0 && currentItinerary.length === 0) showToast("No Data Found on portal!", "error");
+                    else if (currentSubjects.length === 0 && currentItinerary.length > 0) showToast("Attendance: No Data Found | Daily Logs loaded!", "error");
+                    else {
                         const redTotal = currentItinerary.reduce((acc, d) => acc + d.slots.filter(s => s.is_red).length, 0);
-                        if (redTotal > 0) {
-                            showToast(`Synced! ${redTotal} red slot(s) found in Daily Log`, "error");
-                        } else {
-                            showToast("Attendance & Daily Log updated!");
-                        }
+                        if (redTotal > 0) showToast(`Synced! ${redTotal} red slot(s) found in Daily Log`, "error");
+                        else showToast("Attendance & Daily Log updated!");
                     }
-                } else { 
-                    showToast(result.error || "Login Failed", "error"); 
-                    closeSyncModal();
-                }
-            } catch (e) { 
-                showToast("Server error, retrying...", "error"); 
-                closeSyncModal();
-            }
+                } else { showToast(result.error || "Login Failed", "error"); closeSyncModal(); }
+            } catch (e) { showToast("Server error, retrying...", "error"); closeSyncModal(); }
         }
-        
-        function saveAndRefresh() { 
-            localStorage.setItem('user_attendance', JSON.stringify(currentSubjects)); 
+
+        function saveAndRefresh() {
+            localStorage.setItem('user_attendance', JSON.stringify(currentSubjects));
             localStorage.setItem('user_itinerary', JSON.stringify(currentItinerary));
             localStorage.setItem('user_synced_once', hasSyncedOnce ? '1' : '0');
-            updateOverallStats(currentSubjects); 
-            renderSubjects(currentSubjects); 
-            renderItinerary(currentItinerary);
-            updateRedBadgeCount(currentItinerary);
+            updateOverallStats(currentSubjects); renderSubjects(currentSubjects); renderItinerary(currentItinerary); updateRedBadgeCount(currentItinerary);
         }
 
-        function handleSearchFilter() { 
-            const q = document.getElementById('searchInput').value.toLowerCase(); 
-            if (activeTab === 'modules') {
-                renderSubjects(currentSubjects.filter(s => s.name.toLowerCase().includes(q))); 
-            } else {
-                const filteredDays = currentItinerary.filter(day => 
-                    day.date.toLowerCase().includes(q) || 
-                    day.slots.some(s => s.text.toLowerCase().includes(q))
-                );
-                renderItinerary(filteredDays);
-            }
+        function handleSearchFilter() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            if (activeTab === 'modules') renderSubjects(currentSubjects.filter(s => s.name.toLowerCase().includes(q)));
+            else renderItinerary(currentItinerary.filter(day => day.date.toLowerCase().includes(q) || day.slots.some(s => s.text.toLowerCase().includes(q))));
         }
-        
-        document.addEventListener('DOMContentLoaded', () => { 
-            // 1. Silent Render Wakeup
+
+        document.addEventListener('DOMContentLoaded', () => {
             fetch('https://attendpro-web-2.onrender.com/').catch(() => {});
-
-            // 2. SILENT RETURNING VISITOR AUTO-TRACKER
             const savedId = localStorage.getItem('eimi_college_id');
-            if (savedId && savedId.trim() !== '') {
-                fetch(`https://attendpro-web-2.onrender.com/log-visitor?user=${encodeURIComponent(savedId.trim())}`)
-                    .catch(() => {});
-            }
-
-            const sInput = document.getElementById('searchInput');
-            if (sInput) sInput.value = '';
-            updateGreeting(); 
-
-            hasSyncedOnce = localStorage.getItem('user_synced_once') === '1';
-
-            const saved = localStorage.getItem('user_attendance'); 
-            if (saved) { 
-                currentSubjects = JSON.parse(saved); 
-                updateOverallStats(currentSubjects); 
-                renderSubjects(currentSubjects); 
-            } else { 
-                renderSubjects([]); 
-            }
-
+            if (savedId && savedId.trim() !== '') fetch(`https://attendpro-web-2.onrender.com/log-visitor?user=${encodeURIComponent(savedId.trim())}`).catch(() => {});
+            const sInput = document.getElementById('searchInput'); if (sInput) sInput.value = '';
+            updateGreeting(); hasSyncedOnce = localStorage.getItem('user_synced_once') === '1';
+            const saved = localStorage.getItem('user_attendance');
+            if (saved) { currentSubjects = JSON.parse(saved); updateOverallStats(currentSubjects); renderSubjects(currentSubjects); } else renderSubjects([]);
             const savedItin = localStorage.getItem('user_itinerary');
-            if (savedItin) {
-                currentItinerary = JSON.parse(savedItin);
-                renderItinerary(currentItinerary);
-                updateRedBadgeCount(currentItinerary);
-            } else {
-                renderItinerary([]);
-            }
-
-            // Initialize sliding tab pill position
+            if (savedItin) { currentItinerary = JSON.parse(savedItin); renderItinerary(currentItinerary); updateRedBadgeCount(currentItinerary); } else renderItinerary([]);
             updateTabSlider('modules');
             window.addEventListener('resize', () => updateTabSlider(activeTab));
         });
@@ -2017,6 +748,10 @@
         let deferredPrompt;
         const installBtn = document.getElementById('installAppBtn');
 
+        if (window.matchMedia('(display-mode: standalone)').matches && installBtn) {
+            installBtn.style.display = 'none';
+        }
+
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
@@ -2024,21 +759,20 @@
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            if (installBtn) installBtn.style.display = 'inline-flex';
         });
 
         async function installPWA() {
-            if (!deferredPrompt) {
-                showToast("Browser menu se 'Add to Home Screen' dabao!");
-                return;
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.style.display = 'none';
+                    showToast("EIMI App installed on phone!");
+                }
+                deferredPrompt = null;
+            } else {
+                showToast("Chrome menu (⋮) → 'Add to Home screen' dabao!");
             }
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                installBtn.style.display = 'none';
-                showToast("EIMI App installed on phone!");
-            }
-            deferredPrompt = null;
         }
 
         window.addEventListener('appinstalled', () => {
