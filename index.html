@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>EIMI - Campus Hub</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFE54C">
     
     <!-- VERCEL ANALYTICS & INSIGHTS -->
     <script defer src="/_vercel/insights/script.js"></script>
@@ -985,6 +987,9 @@
                 </button>
                 <button class="btn btn-sync-action" onclick="openSyncModal()">
                     <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Sync
+                </button>
+                <button class="btn" id="installAppBtn" onclick="installPWA()" style="display:none; background: var(--cyan);">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> App
                 </button>
                 <button class="btn btn-logout" id="logoutBtn" onclick="handleLogout()" style="display:none;" title="Logout">
                     <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Exit
@@ -2004,6 +2009,40 @@
             // Initialize sliding tab pill position
             updateTabSlider('modules');
             window.addEventListener('resize', () => updateTabSlider(activeTab));
+        });
+    </script>
+
+    <!-- PWA APP INSTALL LOGIC -->
+    <script>
+        let deferredPrompt;
+        const installBtn = document.getElementById('installAppBtn');
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (installBtn) installBtn.style.display = 'inline-flex';
+        });
+
+        async function installPWA() {
+            if (!deferredPrompt) {
+                showToast("Browser menu se 'Add to Home Screen' dabao!");
+                return;
+            }
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                installBtn.style.display = 'none';
+                showToast("EIMI App installed on phone!");
+            }
+            deferredPrompt = null;
+        }
+
+        window.addEventListener('appinstalled', () => {
+            if (installBtn) installBtn.style.display = 'none';
         });
     </script>
 </body>
